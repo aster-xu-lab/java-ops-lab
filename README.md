@@ -12,6 +12,14 @@ Java 生产运维与面试练习仓库。面向面试口述与本地复现，材
 | 线上排查实验 | [`labs/prod-troubleshooting/`](./labs/prod-troubleshooting/) | Spring Boot 故障注入 + 一键验证脚本 |
 | 线程池打满 Lab | [`labs/drill-01-thread-pool/`](./labs/drill-01-thread-pool/) | 演练 01：慢下游把 Tomcat 工作线程打满，本地一键复现 + jstack |
 
+## 学习留痕
+
+各模块落地后的已验证事实与简历表述：
+
+- [Java CI/CD](docs/learning/cicd.md)
+- [JVM 调优](docs/learning/jvm-tuning.md)
+- [线上排查](docs/learning/prod-troubleshooting.md)
+
 ## 本地快速验证 CI/CD 模块
 
 需要 JDK 21。无 Docker 时仍可跑 Maven / Gradle / JAR 冒烟：
