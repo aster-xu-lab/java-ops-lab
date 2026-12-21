@@ -1,0 +1,12 @@
+parsed_pause_count=14 sum_ms=8.654 max_ms=1.893 young_lines=28 full_lines=0
+-- collector=serial --
+collector=serial wall_ms=125 pause_count=76 pause_sum_ms=55.960 pause_max_ms=2.923
+-- collector=parallel --
+collector=parallel wall_ms=118 pause_count=106 pause_sum_ms=35.212 pause_max_ms=1.901
+-- collector=g1 --
+collector=g1 wall_ms=94 pause_count=39 pause_sum_ms=18.817 pause_max_ms=1.933
+collector=serial wall_ms=125 pause_count=76 pause_sum_ms=55.960 pause_max_ms=2.923
+collector=parallel wall_ms=118 pause_count=106 pause_sum_ms=35.212 pause_max_ms=1.901
+collector=g1 wall_ms=94 pause_count=39 pause_sum_ms=18.817 pause_max_ms=1.933
+对比: cpu_mode YGC=0 ticks=512 ; gc_mode YGC=6976 ticks=527
+pause_count baseline=46 candidate=15 rollback=42

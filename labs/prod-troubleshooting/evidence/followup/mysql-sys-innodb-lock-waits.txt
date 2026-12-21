@@ -1,0 +1,31 @@
+*************************** 1. row ***************************
+                wait_started: 2026-12-21 02:29:20
+                    wait_age: 00:00:02
+               wait_age_secs: 2
+                locked_table: `opslab_followup`.`orders`
+         locked_table_schema: opslab_followup
+           locked_table_name: orders
+      locked_table_partition: NULL
+   locked_table_subpartition: NULL
+                locked_index: PRIMARY
+                 locked_type: RECORD
+              waiting_trx_id: 2332
+         waiting_trx_started: 2026-12-21 02:29:20
+             waiting_trx_age: 00:00:02
+     waiting_trx_rows_locked: 1
+   waiting_trx_rows_modified: 0
+                 waiting_pid: 17
+               waiting_query: UPDATE orders SET payload='waiter' WHERE id=1
+             waiting_lock_id: 139789403942912:58:2:6:2:139789307273216
+           waiting_lock_mode: X,REC_NOT_GAP
+             blocking_trx_id: 2331
+                blocking_pid: 15
+              blocking_query: SELECT SLEEP(8)
+            blocking_lock_id: 139789403942104:90:2:6:2:139789307267040
+          blocking_lock_mode: X,REC_NOT_GAP
+        blocking_trx_started: 2026-12-21 02:29:19
+            blocking_trx_age: 00:00:03
+    blocking_trx_rows_locked: 1
+  blocking_trx_rows_modified: 1
+     sql_kill_blocking_query: KILL QUERY 15
+sql_kill_blocking_connection: KILL 15

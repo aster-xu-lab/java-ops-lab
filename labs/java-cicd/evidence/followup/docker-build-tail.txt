@@ -1,0 +1,8 @@
+ ---> Removed intermediate container db0f6ba37458
+ ---> 7c3901236ccd
+Step 20/20 : ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
+ ---> Running in 2f1b52fb2dec
+ ---> Removed intermediate container 2f1b52fb2dec
+ ---> c553381ecaa4
+Successfully built c553381ecaa4
+Successfully tagged cicd-demo:followup

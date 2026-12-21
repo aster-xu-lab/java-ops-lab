@@ -1,0 +1,63 @@
+===== redis-cli ping =====
+PONG
+===== info server =====
+# Server
+redis_version:7.0.15
+redis_git_sha1:00000000
+redis_git_dirty:0
+redis_build_id:9d5b9ad0902a17d6
+redis_mode:standalone
+os:Linux 6.12.120+ x86_64
+arch_bits:64
+monotonic_clock:POSIX clock_gettime
+multiplexing_api:epoll
+atomicvar_api:c11-builtin
+gcc_version:13.3.0
+process_id:4188
+process_supervised:no
+run_id:e1708c341f3d23e8439377995483b159e447d5e9
+tcp_port:6379
+server_time_usec:1797820158960798
+uptime_in_seconds:29
+uptime_in_days:0
+hz:10
+===== set/get =====
+OK
+{"status":"PAID"}
+-1
+1
+30
+===== slowlog config =====
+OK
+OK
+OK
+OK
+1
+ERR DEBUG command not allowed. If the enable-debug-command option is set to "local", you can run it from a local connection, otherwise you need to set this option in the configuration file, and then restart the server.
+
+===== slowlog get =====
+4
+1797820158
+2
+GET
+opslab:slow-demo
+127.0.0.1:36404
+
+3
+1797820158
+5
+SET
+opslab:slow-demo
+1
+127.0.0.1:36400
+
+2
+1797820158
+13
+SLOWLOG
+RESET
+127.0.0.1:36392
+
+===== client list =====
+id=18 addr=127.0.0.1:36440 laddr=127.0.0.1:6379 fd=7 name= age=1 idle=1 flags=N db=0 sub=0 psub=0 ssub=0 multi=-1 qbuf=26 qbuf-free=20448 argv-mem=10 multi-mem=0 rbs=16384 rbp=16384 obl=0 oll=0 omem=0 tot-mem=37658 events=r cmd=client|list user=default redir=-1 resp=2
+===== blocked client with BLPOP =====

@@ -1,0 +1,16 @@
+21:PASS: 捕获 Java heap space，并写出 /agent/repos/java-ops-lab/labs/jvm-tuning/01-heap-oom/out/heap.hprof
+33:PASS: 捕获 Metaspace OOM
+40:PASS: 捕获 Direct buffer memory
+45:Unrecognized option: -Xlog:gc*:file=/agent/repos/java-ops-lab/labs/jvm-tuning/04-gc-log/out/gc.log:time,uptime,level,tags
+48:LAB FAILED: 04-gc-log
+55:Unrecognized option: -Xlog:gc*:file=/agent/repos/java-ops-lab/labs/jvm-tuning/05-pause-throughput/out/serial-gc.log:time,uptime,level,tags
+58:LAB FAILED: 05-pause-throughput
+61:/agent/repos/java-ops-lab/labs/jvm-tuning/06-cpu-vs-gc/src/jvmlab/CpuVsGc.java:15: error: cannot find symbol
+66:/agent/repos/java-ops-lab/labs/jvm-tuning/06-cpu-vs-gc/src/jvmlab/CpuVsGc.java:23: error: cannot find symbol
+72:LAB FAILED: 06-cpu-vs-gc
+75:/agent/repos/java-ops-lab/labs/jvm-tuning/07-diag-commands/src/jvmlab/HoldMemory.java:21: error: cannot find symbol
+81:LAB FAILED: 07-diag-commands
+87:Unrecognized option: -Xlog:gc*:file=/agent/repos/java-ops-lab/labs/jvm-tuning/08-tune-rollback/out/baseline-gc.log:time,uptime,level,tags
+90:LAB FAILED: 08-tune-rollback
+97:PASS: 捕获 StackOverflowError
+99:run-all: 有实验失败
