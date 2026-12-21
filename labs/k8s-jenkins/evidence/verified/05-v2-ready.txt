@@ -1,0 +1,30 @@
+===== 05-v2-ready =====
+--- deploy ---
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/cicd-demo   3/3     3            3           51s   cicd-demo    cicd-demo:k8s-v2   app=cicd-demo
+
+NAME                                   DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES             SELECTOR
+replicaset.apps/cicd-demo-6f488c6bbd   0         0         0       51s   cicd-demo    cicd-demo:k8s-v1   app=cicd-demo,pod-template-hash=6f488c6bbd
+replicaset.apps/cicd-demo-7b76fc9d4b   3         3         3       37s   cicd-demo    cicd-demo:k8s-v2   app=cicd-demo,pod-template-hash=7b76fc9d4b
+
+NAME                             READY   STATUS        RESTARTS   AGE   IP            NODE                            NOMINATED NODE   READINESS GATES
+pod/cicd-demo-6f488c6bbd-5m8b4   1/1     Terminating   0          51s   10.244.0.7    k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-7b76fc9d4b-55jq5   1/1     Running       0          13s   10.244.0.10   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-7b76fc9d4b-95fzb   1/1     Running       0          24s   10.244.0.9    k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-7b76fc9d4b-x62t8   1/1     Running       0          37s   10.244.0.8    k8s-jenkins-lab-control-plane   <none>           <none>
+--- probes ---
+startup=/actuator/health/liveness liveness=/actuator/health/liveness readiness=/actuator/health/readiness
+--- replica status ---
+replicas=3 ready=3 updated=3 available=3 unavailable=
+--- pod conditions ---
+NAME                         READY   STATUS    RESTARTS   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    Running   0          cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-55jq5   true    Running   0          cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-95fzb   true    Running   0          cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-x62t8   true    Running   0          cicd-demo:k8s-v2   v2
+--- rollout history ---
+deployment.apps/cicd-demo 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+

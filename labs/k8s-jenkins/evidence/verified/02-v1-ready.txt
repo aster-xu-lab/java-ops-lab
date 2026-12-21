@@ -1,0 +1,26 @@
+===== 02-v1-ready =====
+--- deploy ---
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/cicd-demo   3/3     3            3           13s   cicd-demo    cicd-demo:k8s-v1   app=cicd-demo
+
+NAME                                   DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES             SELECTOR
+replicaset.apps/cicd-demo-6f488c6bbd   3         3         3       13s   cicd-demo    cicd-demo:k8s-v1   app=cicd-demo,pod-template-hash=6f488c6bbd
+
+NAME                             READY   STATUS    RESTARTS   AGE   IP           NODE                            NOMINATED NODE   READINESS GATES
+pod/cicd-demo-6f488c6bbd-5m8b4   1/1     Running   0          13s   10.244.0.7   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-6f488c6bbd-9cw5w   1/1     Running   0          13s   10.244.0.6   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-6f488c6bbd-tsplb   1/1     Running   0          13s   10.244.0.5   k8s-jenkins-lab-control-plane   <none>           <none>
+--- probes ---
+startup=/actuator/health/liveness liveness=/actuator/health/liveness readiness=/actuator/health/readiness
+--- replica status ---
+replicas=3 ready=3 updated=3 available=3 unavailable=
+--- pod conditions ---
+NAME                         READY   STATUS    RESTARTS   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    Running   0          cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-9cw5w   true    Running   0          cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-tsplb   true    Running   0          cicd-demo:k8s-v1   v1
+--- rollout history ---
+deployment.apps/cicd-demo 
+REVISION  CHANGE-CAUSE
+1         <none>
+

@@ -1,0 +1,23 @@
+===== 06-v2-probes =====
+port-forward pid=19220 ok=1
+--- liveness ---
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 02:50:22 GMT
+
+{"status":"UP"}
+--- readiness ---
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 02:50:22 GMT
+
+{"status":"UP"}
+--- version ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 02:50:22 GMT
+
+{"name":"cicd-demo","version":"1.1.0","gitSha":"k8s-v2","profiles":["prod"],"apiTokenConfigured":true}
