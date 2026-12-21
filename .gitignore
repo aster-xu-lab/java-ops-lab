@@ -1,0 +1,25 @@
+# Maven / Gradle
+target/
+build/
+.gradle/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# 本地运行与密钥（禁止入库）
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+secrets/
+
+# 运行时
+*.log
+.DS_Store
+labs/java-cicd/app/*.pid
+labs/java-cicd/.run/

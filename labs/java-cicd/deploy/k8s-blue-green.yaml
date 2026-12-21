@@ -1,0 +1,65 @@
+# 教学清单：蓝绿发布。两套 Deployment，Service 通过 selector 切流。
+# 回滚即把 selector 切回旧颜色。本仓库未连接集群，未 apply。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-blue
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cicd-demo
+      color: blue
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        color: blue
+    spec:
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:BLUE_SHA
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cicd-demo
+      color: green
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        color: green
+    spec:
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:GREEN_SHA
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cicd-demo
+spec:
+  selector:
+    app: cicd-demo
+    color: blue
+  ports:
+    - port: 80
+      targetPort: 8080

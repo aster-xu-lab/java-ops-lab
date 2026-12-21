@@ -1,0 +1,9 @@
+# 预发：接近生产，仍可用演示 Token，禁止把生产密钥写进本文件
+logging:
+  level:
+    root: INFO
+
+management:
+  endpoint:
+    health:
+      show-details: when_authorized

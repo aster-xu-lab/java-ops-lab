@@ -1,0 +1,10 @@
+# 开发环境：本机与 CI 默认 profile，不要求真实密钥
+logging:
+  level:
+    root: INFO
+    com.javaops.lab.cicd: DEBUG
+
+management:
+  endpoint:
+    health:
+      show-details: always

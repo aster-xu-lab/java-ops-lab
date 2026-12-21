@@ -1,0 +1,42 @@
+// 对照用 Jenkins 声明式流水线。本仓库以 GitHub Actions 为可运行流水线，
+// 当前环境未安装 Jenkins，本文件未实际跑通。
+pipeline {
+  agent any
+  options {
+    timestamps()
+    disableConcurrentBuilds()
+  }
+  environment {
+    APP_DIR = 'labs/java-cicd/app'
+  }
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+    stage('Maven Verify') {
+      steps {
+        dir("${APP_DIR}") {
+          sh './mvnw -B verify'
+        }
+      }
+      post {
+        always {
+          junit allowEmptyResults: true, testResults: 'labs/java-cicd/app/target/surefire-reports/*.xml'
+          archiveArtifacts artifacts: 'labs/java-cicd/app/target/*.jar', fingerprint: true
+        }
+      }
+    }
+    stage('Image') {
+      when {
+        expression { return fileExists('/usr/bin/docker') }
+      }
+      steps {
+        dir("${APP_DIR}") {
+          sh 'docker build -t cicd-demo:${GIT_COMMIT} .'
+        }
+      }
+    }
+  }
+}

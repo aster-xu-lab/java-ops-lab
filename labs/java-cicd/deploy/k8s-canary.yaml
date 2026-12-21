@@ -1,0 +1,64 @@
+# 教学清单：金丝雀。稳定版与金丝雀共用 Service，靠副本数近似分流。
+# 精确百分比通常交给 Ingress/Service Mesh。本仓库未连接集群，未 apply。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-stable
+spec:
+  replicas: 9
+  selector:
+    matchLabels:
+      app: cicd-demo
+      track: stable
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        track: stable
+    spec:
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:STABLE_SHA
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cicd-demo
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        track: canary
+    spec:
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:CANARY_SHA
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cicd-demo
+spec:
+  selector:
+    app: cicd-demo
+  ports:
+    - port: 80
+      targetPort: 8080
