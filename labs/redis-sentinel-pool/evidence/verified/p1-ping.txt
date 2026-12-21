@@ -1,0 +1,1 @@
+mode=ping result=ok elapsedMs=194 reply=PONG active=1 idle=0

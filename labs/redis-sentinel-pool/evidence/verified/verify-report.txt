@@ -1,0 +1,41 @@
+== 环境 ==
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=9d5b9ad0902a17d6
+redis-cli 7.0.15
+[1mApache Maven 3.8.7[m
+date=2026-12-21T03:37:03Z
+== S1 Sentinel 主从与互相发现 ==
+PASS: 主从复制正常，3 个 Sentinel 互相发现，quorum=2，从节点可读到主节点写入的值
+== S2 主节点退出后的 Sentinel 故障转移 ==
+PASS: 原主退出后出现下线标记，原从提升为 master，Sentinel 指向新主，原 key 仍可读 sdown=1 odown=1
+== S3 旧主重新加入后变为新主的从节点 ==
+PASS: 旧主重新拉起后被 Sentinel 改成新主的从节点
+== S4 JedisSentinelPool 在故障转移后仍能发现主节点 ==
+PASS: JedisSentinelPool 在故障转移后连到新主并读到原值
+== P1 Jedis 连接池 PING ==
+PASS: JedisPool PING 成功
+== P2 连接池耗尽后的等待超时 ==
+PASS: maxTotal=2 时第三条借连接在 maxWait 后失败，归还后 PING 恢复
+== P3 连接超时 ==
+PASS: 连文档网段时 Jedis 连接超时
+== P4 CLIENT PAUSE 触发 socket 读超时 ==
+PASS: CLIENT PAUSE 期间 GET 触发 socket 读超时，暂停结束后 Redis 仍可读
+== P5 BLPOP 需要 blockingSocketTimeoutMillis ==
+PASS: BLPOP 在 blockingSocketTimeoutMillis 下超时；只设 socketTimeoutMillis 时 2 秒内未返回
+== M1 槽迁移中的 ASK 与完成后的 MOVED ==
+key=mig:1 slot=212 src=7301 dest=7302
+srcId=0026a9916e4711e4bb65e709383501692ade5196 dstId=32efd76f89cfeafb0953424dc3a85055cfeef1c7
+duringSourceGet=migrated-value err=
+duringDestGet=MOVED 212 127.0.0.1:7301 err=
+afterMigrateSourceGet=ASK 212 127.0.0.1:7302 err=
+afterMigrateDestGet=MOVED 212 127.0.0.1:7301 err=
+askingDest=OK
+migrated-value err=
+afterNodeSourceGet=MOVED 212 127.0.0.1:7302 err=
+followGet=migrated-value
+PASS: 槽迁移中源节点对已迁走的 key 返回 ASK，完成后旧 owner 返回 MOVED，跟随重定向仍可读
+== N1 本机双回环地址分区下的客户端可达性 ==
+PASS: 本机分区后多数派本地 key 仍可读，少数派 key 从多数派访问超时，iptables 计数增加 majState=ok minState=ok
+SUMMARY PASS=11 FAIL=0

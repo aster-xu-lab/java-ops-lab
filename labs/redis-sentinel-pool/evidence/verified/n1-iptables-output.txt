@@ -1,0 +1,4 @@
+Chain OUTPUT (policy ACCEPT 62563 packets, 23M bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+   31  2365 DROP       0    --  *      *       127.0.0.2            127.0.0.1           
+   70  142K DROP       0    --  *      *       127.0.0.1            127.0.0.2           

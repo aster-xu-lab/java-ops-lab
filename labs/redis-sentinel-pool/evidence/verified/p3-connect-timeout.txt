@@ -1,0 +1,1 @@
+mode=connect-timeout result=timeout elapsedMs=618 type=redis.clients.jedis.exceptions.JedisConnectionException msg=Failed to connect to any host resolved for DNS name.

@@ -1,0 +1,2 @@
+mode=read-timeout result=timeout elapsedMs=603 type=redis.clients.jedis.exceptions.JedisConnectionException msg=java.net.SocketTimeoutException: Read timed out cause=java.net.SocketTimeoutException:Read timed out
+afterPauseGet=paused-value

@@ -1,0 +1,1 @@
+sentinel ready master=7201 replica=7202 sentinels=27201 27202 27203

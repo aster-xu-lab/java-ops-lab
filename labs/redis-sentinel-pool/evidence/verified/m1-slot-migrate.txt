@@ -1,0 +1,10 @@
+key=mig:1 slot=212 src=7301 dest=7302
+srcId=0026a9916e4711e4bb65e709383501692ade5196 dstId=32efd76f89cfeafb0953424dc3a85055cfeef1c7
+duringSourceGet=migrated-value err=
+duringDestGet=MOVED 212 127.0.0.1:7301 err=
+afterMigrateSourceGet=ASK 212 127.0.0.1:7302 err=
+afterMigrateDestGet=MOVED 212 127.0.0.1:7301 err=
+askingDest=OK
+migrated-value err=
+afterNodeSourceGet=MOVED 212 127.0.0.1:7302 err=
+followGet=migrated-value
