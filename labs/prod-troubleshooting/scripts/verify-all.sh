@@ -197,7 +197,7 @@ else
   fail "S03 未观察到线程池打满或拒绝"
 fi
 
-# ---------- S03b Tomcat 工作线程打满（思路对齐未合并 PR #1，本模块独立实现） ----------
+# ---------- S03b Tomcat 工作线程打满（思路对齐 labs/drill-01-thread-pool，本模块独立实现） ----------
 log ""
 log "----- S03b Tomcat 线程打满（慢下游） -----"
 curl -sS "${INVENTORY_URL}/admin/delay?ms=2500" | tee -a "${REPORT}"

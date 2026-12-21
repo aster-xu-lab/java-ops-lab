@@ -10,7 +10,7 @@
 - 默认端口：应用 `18080`，库存 `18081`，管理 `18082`；集群实例 B 为 `18090` / `18092`
 - 本验证环境无 Docker，脚本只走本地 jar
 
-和未合并 PR #1 的 `labs/drill-01-thread-pool/` 相互独立。S03b 复用其「慢下游占满 Tomcat 线程」思路，不读取、不修改该 PR 分支。
+和 `main` 上的 `labs/drill-01-thread-pool/` 相互独立。S03b 复用其「慢下游占满 Tomcat 线程」思路，本模块自带 `inventory-mock`。
 
 ## 最短路径
 
