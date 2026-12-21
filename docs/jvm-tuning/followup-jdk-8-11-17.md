@@ -3,6 +3,8 @@
 日期：2026-12-21（Asia/Shanghai）  
 原实验脚本未改。JDK 11 / 17 直接跑 `labs/jvm-tuning/scripts/run-all.sh`。JDK 8 原脚本不能完整通过，另用 JDK 8 口径补跑。
 
+> 后续变更：原脚本已改成 JDK 8 与 JDK 9+ 都能跑，并增加实验 10。见 [`jdk8-and-low-pause-gc.md`](./jdk8-and-low-pause-gc.md)。下文保留当时「原脚本未改」的记录。
+
 ## 安装结果
 
 | JDK | 版本 | 原 `run-all.sh` |

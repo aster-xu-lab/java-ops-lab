@@ -20,7 +20,7 @@ cd labs/jvm-tuning/07-diag-commands
 `out/diag.txt` 能看到：
 
 - `jstat -gcutil` 表头
-- G1 的 `garbage-first heap`（本机 JDK 21 默认 G1）
+- G1 的 `garbage-first heap`（脚本显式加了 `-XX:+UseG1GC`，避免 JDK 8 默认 Parallel 对不上这句）
 - Native Memory Tracking 摘要
 - 线程打印里出现业务类
 - histo 里出现 `[B`（即 `byte[]`）

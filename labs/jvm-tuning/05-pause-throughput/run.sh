@@ -18,10 +18,12 @@ run_one() {
   local log="$LAB_DIR/out/${name}-gc.log"
   rm -f "$log"
   echo "-- collector=$name --"
+  local GC_LOG_ARGS=()
+  gc_log_args "$log" GC_LOG_ARGS
   # 额外 GC 参数由调用方传入
   local stdout
   stdout=$(java $HEAP "$@" \
-    -Xlog:gc*:file="$log":time,uptime,level,tags \
+    "${GC_LOG_ARGS[@]}" \
     -cp "$LAB_DIR/out/classes" jvmlab.PauseWorkload "${ARGS[@]}")
   echo "$stdout"
   local wall
@@ -31,6 +33,7 @@ run_one() {
 }
 
 echo "== 05 停顿与吞吐对比（同一负载、同一堆） =="
+echo "java_major=$(java_major) gc_log_style=$(gc_log_style)"
 echo "堆: $HEAP  负载: PauseWorkload ${ARGS[*]}"
 echo "说明: 数字只代表本次机器与本次负载，不能外推成生产结论。"
 

@@ -1,0 +1,10 @@
+java=openjdk version "1.8.0_514"
+javac=javac 1.8.0_514
+zgc_probe:
+Unrecognized VM option 'UseZGC'
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.
+shenandoah_probe:
+Unrecognized VM option 'UseShenandoahGC'
+Error: Could not create the Java Virtual Machine.
+Error: A fatal exception has occurred. Program will exit.

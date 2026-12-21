@@ -9,6 +9,7 @@ mkdir -p "$LAB_DIR/out"
 
 echo "== 07 常用诊断命令 =="
 java -Xms64m -Xmx64m \
+  -XX:+UseG1GC \
   -XX:NativeMemoryTracking=summary \
   -cp "$LAB_DIR/out/classes" jvmlab.HoldMemory 12 18 \
   >"$LAB_DIR/out/app-stdout.txt" 2>"$LAB_DIR/out/app-stderr.txt" &

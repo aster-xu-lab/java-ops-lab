@@ -18,9 +18,11 @@ run_case() {
   local log="$LAB_DIR/out/${name}-gc.log"
   rm -f "$log"
   echo "-- $name flags: $flags --"
+  local GC_LOG_ARGS=()
+  gc_log_args "$log" GC_LOG_ARGS
   local stdout
   # shellcheck disable=SC2086
-  stdout=$(java $flags -Xlog:gc*:file="$log":time,uptime,level,tags \
+  stdout=$(java $flags "${GC_LOG_ARGS[@]}" \
     -cp "$LAB_DIR/out/classes" jvmlab.TuneWorkload "${WORK[@]}")
   echo "$stdout"
   local wall
@@ -31,6 +33,7 @@ run_case() {
 }
 
 echo "== 08 调参依据与回滚 =="
+echo "java_major=$(java_major) gc_log_style=$(gc_log_style)"
 echo "原则: 一次只改一类参数；保留基线参数字符串；对比同一负载；不达标就回滚到基线。"
 : >"$LAB_DIR/out/cases.txt"
 run_case baseline "$BASELINE_FLAGS"

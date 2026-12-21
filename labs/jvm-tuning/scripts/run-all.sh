@@ -13,6 +13,7 @@ labs=(
   07-diag-commands
   08-tune-rollback
   09-stack-overflow
+  10-low-pause-gc
 )
 
 fail=0

@@ -1,0 +1,36 @@
+java=openjdk version "21.0.13.0.3" 2026-10-24
+=== 04 ===
+java_major=21
+gc_log_style=unified
+pause_count=29
+pause_sum_ms=20.942
+pause_max_ms=2.855
+young_lines=54
+full_lines=4
+=== 05 ===
+collector=serial wall_ms=140 pause_count=76 pause_sum_ms=66.275 pause_max_ms=3.223
+collector=parallel wall_ms=124 pause_count=79 pause_sum_ms=51.282 pause_max_ms=3.325
+collector=g1 wall_ms=141 pause_count=39 pause_sum_ms=25.745 pause_max_ms=2.803
+=== 06 ===
+mode=cpu ygc=0 fgc=0 cpu_ticks_delta=516
+mode=gc ygc=8112 fgc=0 cpu_ticks_delta=539
+=== 08 ===
+case=baseline wall_ms=65 pause_count=49 pause_sum_ms=17.365 pause_max_ms=2.130 flags=-Xms32m -Xmx32m -XX:+UseG1GC
+case=candidate wall_ms=92 pause_count=15 pause_sum_ms=10.695 pause_max_ms=2.355 flags=-Xms96m -Xmx96m -XX:+UseG1GC
+case=rollback wall_ms=64 pause_count=49 pause_sum_ms=16.121 pause_max_ms=1.327 flags=-Xms32m -Xmx32m -XX:+UseG1GC
+=== 10 ===
+collector=g1 wall_ms=163 pause_count=19 pause_sum_ms=14.405 pause_max_ms=1.659
+collector=zgc wall_ms=245 pause_count=36 pause_sum_ms=0.379 pause_max_ms=0.045
+collector=shenandoah wall_ms=3884 pause_count=48 pause_sum_ms=2.185 pause_max_ms=0.215
+=== run-all tail ===
+PASS: 捕获 Java heap space，并写出 /agent/repos/java-ops-lab/labs/jvm-tuning/01-heap-oom/out/heap.hprof
+PASS: 捕获 Metaspace OOM
+PASS: 捕获 Direct buffer memory
+PASS: 已生成并解析 GC 日志
+PASS: Serial / Parallel / G1 均完成，结果见 /agent/repos/java-ops-lab/labs/jvm-tuning/05-pause-throughput/out/compare.txt
+PASS: CPU 模式 GC 安静；GC 模式 YGC 明显增加
+PASS: jstat / jcmd / jmap 均打到存活进程
+PASS: 完成 基线 → 候选 → 回滚 三轮，参数见 /agent/repos/java-ops-lab/labs/jvm-tuning/08-tune-rollback/out/cases.txt
+PASS: 捕获 StackOverflowError
+PASS: G1 与可用的低延迟收集器均完成，结果见 /agent/repos/java-ops-lab/labs/jvm-tuning/10-low-pause-gc/out/compare.txt
+run-all: 全部通过
