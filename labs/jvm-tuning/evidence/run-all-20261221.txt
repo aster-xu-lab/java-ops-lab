@@ -1,0 +1,20 @@
+captured_at_utc=2026-12-21T02:07:00Z
+jdk=OpenJDK 21.0.13
+command=labs/jvm-tuning/scripts/run-all.sh
+result=all_pass
+
+[01] CAUGHT java.lang.OutOfMemoryError: Java heap space
+[01] heap dump created then deleted by run.sh
+[02] CAUGHT java.lang.OutOfMemoryError: Metaspace loaded_loaders=2652
+[03] Cannot reserve 4194304 bytes of direct buffer memory (allocated: 16777216, limit: 16777216)
+[04] Using G1 ; sample: GC(0) Pause Young (Normal) (G1 Evacuation Pause) 13M->4M(32M) 2.115ms
+[04] pause_count=14 pause_sum_ms=9.253 pause_max_ms=2.168
+[05] serial wall_ms=154 pause_count=76 pause_sum_ms=82.448 pause_max_ms=3.473
+[05] parallel wall_ms=133 pause_count=79 pause_sum_ms=48.996 pause_max_ms=3.396
+[05] g1 wall_ms=106 pause_count=39 pause_sum_ms=22.735 pause_max_ms=2.721
+[06] cpu YGC=0 ticks_delta=515 ; gc YGC=8042 ticks_delta=539
+[07] jstat/jcmd/jmap attached to HoldMemory ; histo top class [B
+[08] baseline pause_count=49 wall_ms=63 ; candidate pause_count=15 wall_ms=74 ; rollback pause_count=49 wall_ms=64
+[09] CAUGHT StackOverflowError depth=2885
+
+NOTE: numbers are from one run on this machine and will change on rerun.

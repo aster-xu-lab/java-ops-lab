@@ -1,0 +1,3 @@
+case=baseline wall_ms=63 pause_count=49 pause_sum_ms=15.363 pause_max_ms=1.759 flags=-Xms32m -Xmx32m -XX:+UseG1GC
+case=candidate wall_ms=74 pause_count=15 pause_sum_ms=7.848 pause_max_ms=1.306 flags=-Xms96m -Xmx96m -XX:+UseG1GC
+case=rollback wall_ms=64 pause_count=49 pause_sum_ms=16.866 pause_max_ms=1.368 flags=-Xms32m -Xmx32m -XX:+UseG1GC
