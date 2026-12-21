@@ -1,0 +1,244 @@
+======== 线上排查实验 verify-all 2026-12-21T02:09:41+00:00 ========
+host=cursor java=openjdk version "21.0.13.0.3" 2026-10-24 nproc=4
+[ok] inventory-mock ready: http://127.0.0.1:18081/health
+[ok] order-app-a-mgmt ready: http://127.0.0.1:18082/actuator/health
+[ok] order-app-a ready: http://127.0.0.1:18080/api/ok
+
+已启动：
+  inventory pid=23546  http://127.0.0.1:18081/health
+  instance A pid=23547  http://127.0.0.1:18080/api/ok  mgmt http://127.0.0.1:18082
+  试调用: curl -s 'http://127.0.0.1:18080/api/ok'
+清理: /workspace/labs/prod-troubleshooting/scripts/cleanup.sh
+instance A pid=23547
+
+----- S10 日志与监控定界（先采基线） -----
+fast_http=200 time=0.003200
+slow_http=200 time=0.603372
+02:09:44.954 [http-nio-18080-exec-1] INFO  c.j.lab.troubleshoot.AccessLogFilter trace=1bcafb36a6b3467e inst=a - access method=GET path=/api/scope/fast status=200 elapsedMs=2
+02:09:45.562 [http-nio-18080-exec-2] INFO  c.j.lab.troubleshoot.AccessLogFilter trace=fdbddf63bae34e47 inst=a - access method=GET path=/api/scope/slow status=200 elapsedMs=602
+[PASS] S10 访问日志能按 path 区分快/慢接口，且带 trace/instance
+
+----- S01 CPU 高 -----
+hot_thread:   23668 ubuntu    20   0 4064660 488636  26564 R  97.0   3.0   0:03.09 http-ni+
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep0(java.base@21.0.13.0.3/Native Method)
+	at java.lang.Thread.sleep(java.base@21.0.13.0.3/Thread.java:509)
+	at org.apache.catalina.core.StandardServer.await(StandardServer.java:520)
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer$1.run(TomcatWebServer.java:219)
+
+"http-nio-18080-exec-1" #30 [23602] daemon prio=5 os_prio=0 cpu=3395.90ms elapsed=5.23s tid=0x00007feced2e14d0 nid=23602 runnable  [0x00007fecc52f8000]
+   java.lang.Thread.State: RUNNABLE
+	at com.javaops.lab.troubleshoot.FaultController.cpu(FaultController.java:37)
+	at java.lang.invoke.LambdaForm$DMH/0x00007fec78600400.invokeVirtual(java.base@21.0.13.0.3/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/0x00007fec78600c00.invoke(java.base@21.0.13.0.3/LambdaForm$MH)
+	at java.lang.invoke.Invokers$Holder.invokeExact_MT(java.base@21.0.13.0.3/Invokers$Holder)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(java.base@21.0.13.0.3/DirectMethodHandleAccessor.java:154)
+--
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.lang.Thread.runWith(java.base@21.0.13.0.3/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.0.3/Thread.java:1583)
+
+"http-nio-18080-exec-2" #31 [23603] daemon prio=5 os_prio=0 cpu=3341.27ms elapsed=5.23s tid=0x00007feced2e2780 nid=23603 runnable  [0x00007fecc51f8000]
+   java.lang.Thread.State: RUNNABLE
+	at com.javaops.lab.troubleshoot.FaultController.cpu(FaultController.java:37)
+	at java.lang.invoke.LambdaForm$DMH/0x00007fec78600400.invokeVirtual(java.base@21.0.13.0.3/LambdaForm$DMH)
+during_load process.cpu.usage=0.0
+[info] load url=http://127.0.0.1:18080/api/fault/cpu?ms=800 concurrency=4 duration=10s max_time=20
+[done] total=48 ok=48 fail_or_non200=0 avgMs=805
+[PASS] S01 jstack 能看到 FaultController.cpu 热点帧
+
+----- S02 内存泄漏（堆持续上涨） -----
+{"instanceId":"a","pid":23547,"heapUsedBytes":221242432,"heapMaxBytes":402653184,"leakChunks":0,"leakBytes":0,"uptimeMs":14061}  S0     S1     E      O      M     CCS    YGC     YGCT     FGC    FGCT     CGC    CGCT       GCT   
+     - 100.00  69.48  74.64  98.42  94.31      9     0.094     0     0.000     4     0.007     0.101
+     - 100.00  69.48  74.64  98.42  94.31      9     0.094     0     0.000     4     0.007     0.101
+     - 100.00  69.48  74.64  98.42  94.31      9     0.094     0     0.000     4     0.007     0.101
+{"instanceId":"a","pid":23547,"heapUsedBytes":297012040,"heapMaxBytes":402653184,"leakChunks":8,"leakBytes":67108864,"uptimeMs":17304}leakBytes=67108864
+[PASS] S02 连续 leak 后 heldBytes=67108864（约 8×8MB）
+
+----- S02b 小堆 OOM -----
+[ok] 已清理。日志在 /workspace/labs/prod-troubleshooting/.run/ ，证据在 /workspace/labs/prod-troubleshooting/evidence/
+oom-leak#1 http=200
+oom-leak#2 http=500
+java.lang.OutOfMemoryError: Java heap space
+02:10:05.250 [http-nio-18080-exec-1] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] trace= inst= - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Handler dispatch failed: java.lang.OutOfMemoryError: Java heap space] with root cause
+java.lang.OutOfMemoryError: Java heap space
+java.lang.OutOfMemoryError: Java heap space
+Caused by: java.lang.IllegalStateException: java.lang.OutOfMemoryError: Java heap space
+Caused by: java.lang.OutOfMemoryError: Java heap space
+[PASS] S02b 小堆进程出现 OutOfMemoryError
+-rw------- 1 ubuntu ubuntu 87M Dec 21 02:10 /workspace/labs/prod-troubleshooting/evidence/verified/s02b-oom.hprof
+[ok] inventory-mock ready: http://127.0.0.1:18081/health
+[ok] order-app-a-mgmt ready: http://127.0.0.1:18082/actuator/health
+[ok] order-app-a ready: http://127.0.0.1:18080/api/ok
+
+已启动：
+  inventory pid=24170  http://127.0.0.1:18081/health
+  instance A pid=24171  http://127.0.0.1:18080/api/ok  mgmt http://127.0.0.1:18082
+  试调用: curl -s 'http://127.0.0.1:18080/api/ok'
+清理: /workspace/labs/prod-troubleshooting/scripts/cleanup.sh
+
+----- S03 业务线程池打满 -----
+{"instanceId":"a","bizActive":2,"bizPoolSize":2,"bizQueue":4,"bizCompleted":2}[info] load url=http://127.0.0.1:18080/api/pool/biz?workMs=1500 concurrency=16 duration=10s max_time=20
+[done] total=2167 ok=18 fail_or_non200=2149 avgMs=39
+RejectedExecutionException count=2149
+[PASS] S03 业务池 active=2 reject=2149
+
+----- S03b Tomcat 线程打满（慢下游） -----
+{"delayMs":2500}tomcat.threads.busy=10.0
+[info] load url=http://127.0.0.1:18080/api/order/detail?orderId=LOAD concurrency=20 duration=12s max_time=20
+[done] total=60 ok=60 fail_or_non200=0 avgMs=4656
+[PASS] S03b Tomcat busy=10.0 且栈含 RestTemplate
+
+----- S04 Hikari 连接池打满 -----
+hikari active=2.0 pending=6.0
+[info] load url=http://127.0.0.1:18080/api/db/hold?ms=2500 concurrency=8 duration=10s max_time=8
+[done] total=36 ok=10 fail_or_non200=26 avgMs=2378
+02:10:49.235 [http-nio-18080-exec-5] WARN  c.j.l.t.LabExceptionHandler trace=37ba23fbafc04ec9 inst=a - SQLTransientConnectionException: java.sql.SQLTransientConnectionException: lab-hikari - Connection is not available, request timed out after 2000ms (total=2, active=2, idle=0, waiting=4)
+02:10:49.235 [http-nio-18080-exec-3] WARN  c.j.l.t.LabExceptionHandler trace=4c36605c8c2e4034 inst=a - SQLTransientConnectionException: java.sql.SQLTransientConnectionException: lab-hikari - Connection is not available, request timed out after 2000ms (total=2, active=2, idle=0, waiting=4)
+02:10:49.717 [http-nio-18080-exec-1] WARN  c.j.l.t.LabExceptionHandler trace=c69392b32dfd41b1 inst=a - SQLTransientConnectionException: java.sql.SQLTransientConnectionException: lab-hikari - Connection is not available, request timed out after 2000ms (total=2, active=2, idle=0, waiting=4)
+02:10:49.717 [http-nio-18080-exec-2] WARN  c.j.l.t.LabExceptionHandler trace=eb094bf04e774405 inst=a - SQLTransientConnectionException: java.sql.SQLTransientConnectionException: lab-hikari - Connection is not available, request timed out after 2000ms (total=2, active=2, idle=0, waiting=4)
+02:10:50.198 [http-nio-18080-exec-9] WARN  c.j.l.t.LabExceptionHandler trace=8688936a44874470 inst=a - SQLTransientConnectionException: java.sql.SQLTransientConnectionException: lab-hikari - Connection is not available, request timed out after 2000ms (total=2, active=2, idle=0, waiting=4)
+02:10:50.198 [http-nio-18080-exec-8] WARN  c.j.l.t.LabExceptionHandler trace=9c2f86f687754543 inst=a - SQLTransientConnectionException: java.sql.SQLTransientConnectionException: lab-hikari - Connection is not available, request timed out after 2000ms (total=2, active=2, idle=0, waiting=4)
+02:10:51.736 [http-nio-18080-exec-3] WARN  c.j.l.t.LabExceptionHandler trace=705124d000704d65 inst=a - SQLTransientConnectionException: java.sql.SQLTransientConnectionException: lab-hikari - Connection is not available, request timed out after 2000ms (total=2, active=2, idle=0, waiting=1)
+02:10:51.739 [http-nio-18080-exec-5] WARN  c.j.l.t.LabExceptionHandler trace=af4f34ebf61044c6 inst=a - SQLTransientConnectionException: java.sql.SQLTransientConnectionException: lab-hikari - Connection is not available, request timed out after 2000ms (total=2, active=2, idle=0, waiting=0)
+[PASS] S04 连接池 active=2.0 pending=6.0
+
+----- S05 下游超时 -----
+long_timeout http=200 time=2.505285
+timeout http=504 time=8.015385
+{"orderId":"S05T","instanceId":"a","error":"inventory_timeout","message":"I/O error on GET request for \"http://127.0.0.1:18081/api/inventory/stock\": Read timed out","fastFail":false,"elapsedMs":8013}02:11:03.782 [http-nio-18080-exec-1] WARN  c.j.lab.troubleshoot.OrderController trace=b68d35f28293479b inst=a - inventory timeout orderId=S05T fastFail=false err=org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://127.0.0.1:18081/api/inventory/stock": Read timed out
+[PASS] S05 下游超过读超时后返回 inventory_timeout
+
+----- S06 慢 SQL / 全表扫描对照 -----
+index http=200 time=0.013841
+scan http=200 time=0.051034
+slowsql http=200 time=0.803160
+{"scenario":"indexed-sql","id":42,"elapsedMs":9}{"scenario":"full-scan","hits":1000,"elapsedMs":49}{"scenario":"slow-sql","sleptMs":800,"elapsedMs":801}indexMs=9 scanMs=49 slowSqlMs=801
+[PASS] S06 可控慢 SQL elapsedMs=801；索引 9ms vs 扫描 49ms
+
+----- S07 死锁 -----
+Found one Java-level deadlock:
+=============================
+"http-nio-18080-exec-1":
+  waiting to lock monitor 0x00007f22800487c0 (object 0x00000000e92a85e0, a java.lang.Object),
+  which is held by "http-nio-18080-exec-4"
+
+"http-nio-18080-exec-4":
+  waiting to lock monitor 0x00007f228c00b3a0 (object 0x00000000e92a85f0, a java.lang.Object),
+  which is held by "http-nio-18080-exec-7"
+
+"http-nio-18080-exec-7":
+  waiting to lock monitor 0x00007f22800487c0 (object 0x00000000e92a85e0, a java.lang.Object),
+  which is held by "http-nio-18080-exec-4"
+
+Java stack information for the threads listed above:
+===================================================
+"http-nio-18080-exec-1":
+	at com.javaops.lab.troubleshoot.FaultController.deadlock(FaultController.java:92)
+	- waiting to lock <0x00000000e92a85e0> (a java.lang.Object)
+	at java.lang.invoke.LambdaForm$DMH/0x00007f22dc159400.invokeVirtual(java.base@21.0.13.0.3/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/0x00007f22dc110400.invoke(java.base@21.0.13.0.3/LambdaForm$MH)
+	at java.lang.invoke.Invokers$Holder.invokeExact_MT(java.base@21.0.13.0.3/Invokers$Holder)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(java.base@21.0.13.0.3/DirectMethodHandleAccessor.java:154)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invoke(java.base@21.0.13.0.3/DirectMethodHandleAccessor.java:103)
+	at java.lang.reflect.Method.invoke(java.base@21.0.13.0.3/Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+[PASS] S07 jstack 报告 Java-level deadlock
+[ok] inventory-mock ready: http://127.0.0.1:18081/health
+[ok] order-app-a-mgmt ready: http://127.0.0.1:18082/actuator/health
+[ok] order-app-a ready: http://127.0.0.1:18080/api/ok
+
+已启动：
+  inventory pid=33887  http://127.0.0.1:18081/health
+  instance A pid=33888  http://127.0.0.1:18080/api/ok  mgmt http://127.0.0.1:18082
+  试调用: curl -s 'http://127.0.0.1:18080/api/ok'
+清理: /workspace/labs/prod-troubleshooting/scripts/cleanup.sh
+
+----- S08 锁竞争（非死锁） -----
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+	at com.javaops.lab.troubleshoot.FaultController.lock(FaultController.java:70)
+[info] load url=http://127.0.0.1:18080/api/fault/lock?holdMs=200 concurrency=12 duration=8s max_time=10
+[done] total=49 ok=49 fail_or_non200=0 avgMs=2124
+BLOCKED=9
+[PASS] S08 出现 BLOCKED=9 且栈在 FaultController.lock
+
+----- S09 GC 导致接口抖动 -----
+[ok] inventory-mock ready: http://127.0.0.1:18081/health
+[ok] order-app-a-mgmt ready: http://127.0.0.1:18082/actuator/health
+[ok] order-app-a ready: http://127.0.0.1:18080/api/ok
+
+已启动：
+  inventory pid=34303  http://127.0.0.1:18081/health
+  instance A pid=34304  http://127.0.0.1:18080/api/ok  mgmt http://127.0.0.1:18082
+  试调用: curl -s 'http://127.0.0.1:18080/api/ok'
+清理: /workspace/labs/prod-troubleshooting/scripts/cleanup.sh
+baseline n=1816 avg=1.1 p99=2.1 max=115.8
+during_gc_churn n=336 avg=25.5 p99=319.5 max=354.3
+samples_baseline 39.2,1.9,1.7,1.6,1.6,3.2,1.5,2.0,3.1,3.7,1.6,1.5,1.5,1.5,1.6,1.5,1.5,1.5,3.0,1.8
+samples_press_tail 0.7,0.5,0.5,0.6,0.6,0.6,0.5,0.6,0.6,0.6,0.5,0.7,0.8,0.7,0.6,0.7,0.7,0.6,0.6,0.7
+  S0     S1     E      O      M     CCS    YGC     YGCT     FGC    FGCT     CGC    CGCT       GCT   
+  0.00   0.00  24.06 100.00  98.57  94.66     37     0.206   105     8.798     -         -     9.004
+  0.00   0.00  24.11 100.00  98.57  94.66     37     0.206   105     8.798     -         -     9.004
+  0.00   0.00  24.11 100.00  98.57  94.66     37     0.206   105     8.798     -         -     9.004
+  0.00   0.00  24.11 100.00  98.57  94.66     37     0.206   105     8.798     -         -     9.004
+  0.00   0.00  24.11 100.00  98.57  94.66     37     0.206   105     8.798     -         -     9.004
+Pause Young/Full count=284
+baseline_p99=2.1 press_p99=319.5 press_max=354.3
+[PASS] S09 GC Pause=284 且旁路 p99/max 抬升 press_p99=319.5 max=354.3
+
+----- S11 单实例故障 vs 集群 -----
+[ok] inventory-mock ready: http://127.0.0.1:18081/health
+[ok] order-app-a-mgmt ready: http://127.0.0.1:18082/actuator/health
+[ok] order-app-a ready: http://127.0.0.1:18080/api/ok
+[ok] order-app-b-mgmt ready: http://127.0.0.1:18092/actuator/health
+[ok] order-app-b ready: http://127.0.0.1:18090/api/ok
+
+已启动：
+  inventory pid=34507  http://127.0.0.1:18081/health
+  instance A pid=34508  http://127.0.0.1:18080/api/ok  mgmt http://127.0.0.1:18082
+  instance B pid=34509  http://127.0.0.1:18090/api/ok  mgmt http://127.0.0.1:18092
+  试调用: curl -s 'http://127.0.0.1:18080/api/ok'
+清理: /workspace/labs/prod-troubleshooting/scripts/cleanup.sh
+/workspace/labs/prod-troubleshooting/evidence/verified/s11-a-headers.txt:X-Instance-Id: a
+/workspace/labs/prod-troubleshooting/evidence/verified/s11-b-headers.txt:X-Instance-Id: b
+shared_downstream A_detail_s=1.307369 B_detail_s=1.275671
+A top:   34508 ubuntu    20   0 3937156 422160  26532 S   0.0   2.6   0:13.35 java
+B top:   34509 ubuntu    20   0 3928964 403680  26460 S   0.0   2.5   0:12.52 java
+lb instance a n=8 avgMs=637.8 maxMs=647.0
+lb instance b n=8 avgMs=3.6 maxMs=4.0
+A {"instanceId":"a","pid":34508,"heapUsedBytes":208427928,"heapMaxBytes":268435456,"leakChunks":0,"leakBytes":0,"uptimeMs":19563}
+B {"instanceId":"b","pid":34509,"heapUsedBytes":196798800,"heapMaxBytes":268435456,"leakChunks":0,"leakBytes":0,"uptimeMs":19571}
+[PASS] S11 共享下游时 A/B 一起慢；只打 A 时 A avgMs=637.8 B avgMs=3.6
+
+----- S12 止血（缩短超时）与根治（下游恢复） -----
+before http=200 time=2.506001
+fastFail http=504 time=0.406203
+after_fix http=200 time=0.017916
+beforeElapsedMs=2504 fastFailError=inventory_timeout afterElapsedMs=15
+[PASS] S12 止血快速失败 + 根治后延迟回落
+
+======== 汇总 PASS=14 FAIL=0 ========

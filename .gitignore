@@ -1,11 +1,13 @@
 # Maven / Gradle
 target/
+**/target/
 build/
 .gradle/
 out/
 
 # IDE
 .idea/
+**/.idea/
 *.iml
 .vscode/
 *.swp
@@ -20,12 +22,17 @@ secrets/
 
 # 运行时
 *.log
+**/*.log
 .DS_Store
 labs/java-cicd/app/*.pid
 labs/java-cicd/.run/
+**/.run/
 
 # 实验产物（本地生成，不入库）
 **/out/
 **/*.class
 **/*.hprof
-**/*.log
+labs/prod-troubleshooting/evidence/*.txt
+labs/prod-troubleshooting/evidence/*.json
+labs/prod-troubleshooting/evidence/*.log
+labs/prod-troubleshooting/evidence/*.hprof

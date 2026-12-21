@@ -1,0 +1,54 @@
+server:
+  port: ${PORT:18080}
+  tomcat:
+    mbeanregistry:
+      enabled: true
+    threads:
+      max: ${TOMCAT_MAX:10}
+      min-spare: 2
+    accept-count: 100
+
+management:
+  server:
+    port: ${MANAGEMENT_PORT:18082}
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,threaddump,info
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      instance: ${INSTANCE_ID:a}
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:opslab;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+      pool-name: lab-hikari
+      maximum-pool-size: ${HIKARI_MAX:2}
+      minimum-idle: 1
+      connection-timeout: ${HIKARI_TIMEOUT_MS:2000}
+      max-lifetime: 600000
+      register-mbeans: true
+
+lab:
+  instance-id: ${INSTANCE_ID:a}
+  inventory-base-url: ${INVENTORY_BASE_URL:http://127.0.0.1:18081}
+  inventory-connect-timeout: 1s
+  inventory-read-timeout: ${INVENTORY_READ_TIMEOUT:8s}
+  inventory-fast-read-timeout: 400ms
+  db-seed-rows: ${DB_SEED_ROWS:80000}
+  biz-pool-size: 2
+  biz-queue-capacity: 4
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} trace=%X{traceId} inst=%X{instanceId} - %msg%n"
+  level:
+    root: INFO
+    com.javaops.lab.troubleshoot: INFO

@@ -1,0 +1,40 @@
+[2026-12-21T02:11:38.349+0000][13.674s][info][gc,phases      ] GC(139) Phase 1: Mark live objects 49.638ms
+[2026-12-21T02:11:38.349+0000][13.674s][info][gc,phases,start] GC(139) Phase 2: Compute new object addresses
+[2026-12-21T02:11:38.368+0000][13.693s][info][gc,phases      ] GC(139) Phase 2: Compute new object addresses 18.767ms
+[2026-12-21T02:11:38.368+0000][13.693s][info][gc,phases,start] GC(139) Phase 3: Adjust pointers
+[2026-12-21T02:11:38.402+0000][13.726s][info][gc,phases      ] GC(139) Phase 3: Adjust pointers 33.693ms
+[2026-12-21T02:11:38.402+0000][13.726s][info][gc,phases,start] GC(139) Phase 4: Move objects
+[2026-12-21T02:11:38.402+0000][13.726s][info][gc,phases      ] GC(139) Phase 4: Move objects 0.016ms
+[2026-12-21T02:11:38.402+0000][13.727s][info][gc,heap        ] GC(139) DefNew: 21062K(29504K)->4250K(29504K) Eden: 21062K(26240K)->4250K(26240K) From: 0K(3264K)->0K(3264K)
+[2026-12-21T02:11:38.402+0000][13.727s][info][gc,heap        ] GC(139) Tenured: 65535K(65536K)->65535K(65536K)
+[2026-12-21T02:11:38.402+0000][13.727s][info][gc,metaspace   ] GC(139) Metaspace: 49029K(49792K)->49029K(49792K) NonClass: 43153K(43584K)->43153K(43584K) Class: 5876K(6208K)->5876K(6208K)
+[2026-12-21T02:11:38.403+0000][13.727s][info][gc             ] GC(139) Pause Full (Allocation Failure) 84M->68M(92M) 102.793ms
+[2026-12-21T02:11:38.403+0000][13.727s][info][gc,cpu         ] GC(139) User=0.11s Sys=0.00s Real=0.10s
+[2026-12-21T02:11:38.404+0000][13.729s][info][gc,start       ] GC(140) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.404+0000][13.729s][info][gc,phases,start] GC(140) Phase 1: Mark live objects
+[2026-12-21T02:11:38.454+0000][13.779s][info][gc,phases      ] GC(140) Phase 1: Mark live objects 49.896ms
+[2026-12-21T02:11:38.454+0000][13.779s][info][gc,phases,start] GC(140) Phase 2: Compute new object addresses
+[2026-12-21T02:11:38.473+0000][13.797s][info][gc,phases      ] GC(140) Phase 2: Compute new object addresses 18.554ms
+[2026-12-21T02:11:38.473+0000][13.797s][info][gc,phases,start] GC(140) Phase 3: Adjust pointers
+[2026-12-21T02:11:38.504+0000][13.828s][info][gc,phases      ] GC(140) Phase 3: Adjust pointers 31.206ms
+[2026-12-21T02:11:38.504+0000][13.828s][info][gc,phases,start] GC(140) Phase 4: Move objects
+[2026-12-21T02:11:38.504+0000][13.828s][info][gc,phases      ] GC(140) Phase 4: Move objects 0.017ms
+[2026-12-21T02:11:38.504+0000][13.829s][info][gc,heap        ] GC(140) DefNew: 21380K(29504K)->4268K(29504K) Eden: 21380K(26240K)->4268K(26240K) From: 0K(3264K)->0K(3264K)
+[2026-12-21T02:11:38.504+0000][13.829s][info][gc,heap        ] GC(140) Tenured: 65535K(65536K)->65535K(65536K)
+[2026-12-21T02:11:38.504+0000][13.829s][info][gc,metaspace   ] GC(140) Metaspace: 49030K(49792K)->49030K(49792K) NonClass: 43153K(43584K)->43153K(43584K) Class: 5876K(6208K)->5876K(6208K)
+[2026-12-21T02:11:38.504+0000][13.829s][info][gc             ] GC(140) Pause Full (Allocation Failure) 84M->68M(92M) 100.291ms
+[2026-12-21T02:11:38.504+0000][13.829s][info][gc,cpu         ] GC(140) User=0.10s Sys=0.00s Real=0.10s
+[2026-12-21T02:11:38.665+0000][13.989s][info][gc,start       ] GC(141) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.665+0000][13.989s][info][gc,phases,start] GC(141) Phase 1: Mark live objects
+[2026-12-21T02:11:38.719+0000][14.043s][info][gc,phases      ] GC(141) Phase 1: Mark live objects 53.766ms
+[2026-12-21T02:11:38.719+0000][14.043s][info][gc,phases,start] GC(141) Phase 2: Compute new object addresses
+[2026-12-21T02:11:38.739+0000][14.064s][info][gc,phases      ] GC(141) Phase 2: Compute new object addresses 20.518ms
+[2026-12-21T02:11:38.739+0000][14.064s][info][gc,phases,start] GC(141) Phase 3: Adjust pointers
+[2026-12-21T02:11:38.772+0000][14.097s][info][gc,phases      ] GC(141) Phase 3: Adjust pointers 33.084ms
+[2026-12-21T02:11:38.772+0000][14.097s][info][gc,phases,start] GC(141) Phase 4: Move objects
+[2026-12-21T02:11:38.772+0000][14.097s][info][gc,phases      ] GC(141) Phase 4: Move objects 0.017ms
+[2026-12-21T02:11:38.773+0000][14.097s][info][gc,heap        ] GC(141) DefNew: 29503K(29504K)->4248K(29504K) Eden: 26240K(26240K)->4248K(26240K) From: 3263K(3264K)->0K(3264K)
+[2026-12-21T02:11:38.773+0000][14.097s][info][gc,heap        ] GC(141) Tenured: 65535K(65536K)->65535K(65536K)
+[2026-12-21T02:11:38.773+0000][14.097s][info][gc,metaspace   ] GC(141) Metaspace: 49081K(49792K)->49081K(49792K) NonClass: 43204K(43584K)->43204K(43584K) Class: 5876K(6208K)->5876K(6208K)
+[2026-12-21T02:11:38.773+0000][14.097s][info][gc             ] GC(141) Pause Full (Allocation Failure) 92M->68M(92M) 108.190ms
+[2026-12-21T02:11:38.773+0000][14.098s][info][gc,cpu         ] GC(141) User=0.11s Sys=0.00s Real=0.12s

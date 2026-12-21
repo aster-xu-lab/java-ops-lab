@@ -1,0 +1,20 @@
+23547:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:        396993       82673560  [B (java.base@21.0.13.0.3)
+   2:        393501        9444024  java.lang.String (java.base@21.0.13.0.3)
+   3:        340706        8176944  org.h2.value.ValueVarchar
+   4:        160019        5124608  [Lorg.h2.value.Value;
+   5:        160012        5120384  org.h2.result.DefaultRow
+   6:        160050        3841200  java.lang.Long (java.base@21.0.13.0.3)
+   7:        159904        3837696  org.h2.value.ValueBigint
+   8:         80000        2560000  org.h2.result.SimpleRowValue
+   9:         16542        1455696  java.lang.reflect.Method (java.base@21.0.13.0.3)
+  10:         44591        1426912  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.13.0.3)
+  11:         10752        1277464  java.lang.Class (java.base@21.0.13.0.3)
+  12:          9868        1118192  [Lorg.h2.value.VersionedValue;
+  13:         13341         998784  [Ljava.lang.Object; (java.base@21.0.13.0.3)
+  14:          6949         779296  [Ljava.lang.Long; (java.base@21.0.13.0.3)
+  15:         15940         637600  java.util.LinkedHashMap$Entry (java.base@21.0.13.0.3)
+  16:          6983         574088  [Ljava.util.HashMap$Node; (java.base@21.0.13.0.3)
+  17:          9880         474240  org.h2.mvstore.Page$Leaf

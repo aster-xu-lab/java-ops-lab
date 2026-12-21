@@ -1,0 +1,20 @@
+[2026-12-21T02:11:37.591+0000][12.916s][info][gc,start       ] GC(132) Pause Full (Allocation Failure)
+[2026-12-21T02:11:37.694+0000][13.019s][info][gc             ] GC(132) Pause Full (Allocation Failure) 84M->68M(92M) 103.031ms
+[2026-12-21T02:11:37.695+0000][13.020s][info][gc,start       ] GC(133) Pause Full (Allocation Failure)
+[2026-12-21T02:11:37.793+0000][13.118s][info][gc             ] GC(133) Pause Full (Allocation Failure) 84M->68M(92M) 97.909ms
+[2026-12-21T02:11:37.795+0000][13.120s][info][gc,start       ] GC(134) Pause Full (Allocation Failure)
+[2026-12-21T02:11:37.902+0000][13.226s][info][gc             ] GC(134) Pause Full (Allocation Failure) 84M->68M(92M) 106.704ms
+[2026-12-21T02:11:37.905+0000][13.230s][info][gc,start       ] GC(135) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.002+0000][13.326s][info][gc             ] GC(135) Pause Full (Allocation Failure) 84M->68M(92M) 96.503ms
+[2026-12-21T02:11:38.003+0000][13.327s][info][gc,start       ] GC(136) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.084+0000][13.408s][info][gc             ] GC(136) Pause Full (Allocation Failure) 84M->68M(92M) 81.076ms
+[2026-12-21T02:11:38.085+0000][13.410s][info][gc,start       ] GC(137) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.193+0000][13.518s][info][gc             ] GC(137) Pause Full (Allocation Failure) 84M->68M(92M) 108.420ms
+[2026-12-21T02:11:38.195+0000][13.520s][info][gc,start       ] GC(138) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.298+0000][13.623s][info][gc             ] GC(138) Pause Full (Allocation Failure) 84M->68M(92M) 102.907ms
+[2026-12-21T02:11:38.300+0000][13.624s][info][gc,start       ] GC(139) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.403+0000][13.727s][info][gc             ] GC(139) Pause Full (Allocation Failure) 84M->68M(92M) 102.793ms
+[2026-12-21T02:11:38.404+0000][13.729s][info][gc,start       ] GC(140) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.504+0000][13.829s][info][gc             ] GC(140) Pause Full (Allocation Failure) 84M->68M(92M) 100.291ms
+[2026-12-21T02:11:38.665+0000][13.989s][info][gc,start       ] GC(141) Pause Full (Allocation Failure)
+[2026-12-21T02:11:38.773+0000][14.097s][info][gc             ] GC(141) Pause Full (Allocation Failure) 92M->68M(92M) 108.190ms

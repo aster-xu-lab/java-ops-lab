@@ -1,0 +1,1 @@
+shared_downstream A_detail_s=1.307369 B_detail_s=1.275671

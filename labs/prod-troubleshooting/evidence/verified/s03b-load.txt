@@ -1,0 +1,2 @@
+[info] load url=http://127.0.0.1:18080/api/order/detail?orderId=LOAD concurrency=20 duration=12s max_time=20
+[done] total=60 ok=60 fail_or_non200=0 avgMs=4656

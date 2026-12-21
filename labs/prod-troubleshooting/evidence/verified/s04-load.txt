@@ -1,0 +1,2 @@
+[info] load url=http://127.0.0.1:18080/api/db/hold?ms=2500 concurrency=8 duration=10s max_time=8
+[done] total=36 ok=10 fail_or_non200=26 avgMs=2378
