@@ -1,0 +1,3 @@
+masterPort=7102 replicaPort=7106
+replicaGetWithoutReadonly=MOVED 5712 127.0.0.1:7102
+replicaGetAfterReadonly=alice

@@ -1,0 +1,1 @@
+mode=read-timeout result=timeout elapsedMs=534 soTimeoutMs=500 blpopSeconds=0 errorClass=java.net.SocketTimeoutException error=Read timed out

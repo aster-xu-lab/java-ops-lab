@@ -1,0 +1,3 @@
+key=user:1001 slot=5712
+hashtag {user}:1 slot=5474
+hashtag {user}:2 slot=5474

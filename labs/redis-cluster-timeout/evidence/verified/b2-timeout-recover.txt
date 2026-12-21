@@ -1,0 +1,3 @@
+blockHttp=504
+{"errorClass":"java.net.SocketTimeoutException","soTimeoutMs":800,"elapsedMs":814,"thread":"redis-biz-3","path":"block","error":"Read timed out"}
+{"elapsedMs":0,"reply":"PONG","path":"ping","thread":"redis-biz-5"}
