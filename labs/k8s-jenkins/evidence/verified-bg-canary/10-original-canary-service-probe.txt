@@ -1,0 +1,24 @@
+===== 10-original-canary-service-probe =====
+port-forward pid=81257 ok=0
+--- liveness ---
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 03:59:06 GMT
+
+{"status":"UP"}
+--- readiness ---
+HTTP/1.1 503 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 03:59:06 GMT
+Connection: close
+
+{"status":"DOWN"}
+--- version ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 03:59:06 GMT
+
+{"name":"cicd-demo","version":"1.0.0","gitSha":"local","profiles":["prod"],"apiTokenConfigured":false}

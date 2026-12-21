@@ -1,0 +1,23 @@
+===== 23-canary-probes =====
+port-forward pid=87791 ok=1
+--- liveness ---
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 04:00:20 GMT
+
+{"status":"UP"}
+--- readiness ---
+HTTP/1.1 200 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 04:00:20 GMT
+
+{"status":"UP"}
+--- version ---
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 04:00:21 GMT
+
+{"name":"cicd-demo","version":"1.1.0","gitSha":"k8s-canary","profiles":["prod"],"apiTokenConfigured":true}

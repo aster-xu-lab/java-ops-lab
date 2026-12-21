@@ -1,0 +1,27 @@
+===== kube-proxy / ClusterIP 限制 =====
+NAME               READY   STATUS    RESTARTS   AGE     IP           NODE                            NOMINATED NODE   READINESS GATES
+kube-proxy-7ldt8   1/1     Running   0          6m32s   172.18.0.2   k8s-jenkins-lab-control-plane   <none>           <none>
+--- kube-proxy logs ---
+ > ipFamily="IPv4"
+I1221 04:00:18.926679       1 proxier.go:833] "Sync failed" ipFamily="IPv4" retryingTime="30s"
+E1221 04:00:19.641496       1 proxier.go:1564] "Failed to execute iptables-restore" err=<
+	exit status 1: Ignoring deprecated --wait-interval option.
+	Warning: Extension statistic revision 0 not supported, missing kernel module?
+	iptables-restore: line 106 failed
+ > ipFamily="IPv4"
+I1221 04:00:19.641540       1 proxier.go:833] "Sync failed" ipFamily="IPv4" retryingTime="30s"
+E1221 04:00:23.781232       1 proxier.go:1564] "Failed to execute iptables-restore" err=<
+	exit status 1: Ignoring deprecated --wait-interval option.
+	Warning: Extension statistic revision 0 not supported, missing kernel module?
+	iptables-restore: line 102 failed
+ > ipFamily="IPv4"
+I1221 04:00:23.781266       1 proxier.go:833] "Sync failed" ipFamily="IPv4" retryingTime="30s"
+E1221 04:00:29.298323       1 proxier.go:1564] "Failed to execute iptables-restore" err=<
+	exit status 1: Ignoring deprecated --wait-interval option.
+	Warning: Extension statistic revision 0 not supported, missing kernel module?
+	iptables-restore: line 102 failed
+ > ipFamily="IPv4"
+I1221 04:00:29.298354       1 proxier.go:833] "Sync failed" ipFamily="IPv4" retryingTime="30s"
+--- statistic match ---
+Warning: Extension statistic revision 0 not supported, missing kernel module?
+iptables v1.8.9 (nf_tables):  RULE_APPEND failed (No such file or directory): rule in chain TESTSTAT

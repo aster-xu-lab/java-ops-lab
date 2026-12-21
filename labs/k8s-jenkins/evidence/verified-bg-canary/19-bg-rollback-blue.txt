@@ -1,0 +1,74 @@
+===== 19-bg-rollback-blue =====
+--- deploy ---
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                SELECTOR
+deployment.apps/cicd-demo-blue    3/3     3            3           32s   cicd-demo    cicd-demo:k8s-blue    app=cicd-demo,color=blue
+deployment.apps/cicd-demo-green   3/3     3            3           32s   cicd-demo    cicd-demo:k8s-green   app=cicd-demo,color=green
+
+NAME                                         DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                SELECTOR
+replicaset.apps/cicd-demo-blue-695976f96d    3         3         3       32s   cicd-demo    cicd-demo:k8s-blue    app=cicd-demo,color=blue,pod-template-hash=695976f96d
+replicaset.apps/cicd-demo-green-54f67d7ddb   3         3         3       32s   cicd-demo    cicd-demo:k8s-green   app=cicd-demo,color=green,pod-template-hash=54f67d7ddb
+
+NAME                                   READY   STATUS    RESTARTS   AGE   IP            NODE                            NOMINATED NODE   READINESS GATES
+pod/cicd-demo-blue-695976f96d-8279j    1/1     Running   0          32s   10.244.0.39   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-blue-695976f96d-gkv4m    1/1     Running   0          32s   10.244.0.37   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-blue-695976f96d-zjk9q    1/1     Running   0          32s   10.244.0.38   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-green-54f67d7ddb-4x454   1/1     Running   0          32s   10.244.0.41   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-green-54f67d7ddb-nbdnm   1/1     Running   0          32s   10.244.0.42   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-green-54f67d7ddb-ws5bv   1/1     Running   0          32s   10.244.0.40   k8s-jenkins-lab-control-plane   <none>           <none>
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/cicd-demo   ClusterIP   10.96.119.190   <none>        80/TCP    32s   app=cicd-demo,color=blue
+
+NAME                  ENDPOINTS                                            AGE
+endpoints/cicd-demo   10.244.0.37:8080,10.244.0.38:8080,10.244.0.39:8080   32s
+--- replica status ---
+NAME              DESIRED   READY   AVAILABLE   UPDATED
+cicd-demo-blue    3         3       3           3
+cicd-demo-green   3         3       3           3
+--- pod labels ---
+NAME                               READY   STATUS    IMAGE                 COLOR   TRACK
+cicd-demo-blue-695976f96d-8279j    true    Running   cicd-demo:k8s-blue    blue    <none>
+cicd-demo-blue-695976f96d-gkv4m    true    Running   cicd-demo:k8s-blue    blue    <none>
+cicd-demo-blue-695976f96d-zjk9q    true    Running   cicd-demo:k8s-blue    blue    <none>
+cicd-demo-green-54f67d7ddb-4x454   true    Running   cicd-demo:k8s-green   green   <none>
+cicd-demo-green-54f67d7ddb-nbdnm   true    Running   cicd-demo:k8s-green   green   <none>
+cicd-demo-green-54f67d7ddb-ws5bv   true    Running   cicd-demo:k8s-green   green   <none>
+--- service selector ---
+selector={"app":"cicd-demo","color":"blue"}
+--- endpoints ---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  annotations:
+    endpoints.kubernetes.io/last-change-trigger-time: "2026-12-21T03:59:36Z"
+  creationTimestamp: "2026-12-21T03:59:17Z"
+  name: cicd-demo
+  namespace: k8s-bg-canary-lab
+  resourceVersion: "1929"
+  uid: 7d3d9ef6-f5bb-4214-8cf7-672f96d85f4c
+subsets:
+- addresses:
+  - ip: 10.244.0.37
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-blue-695976f96d-gkv4m
+      namespace: k8s-bg-canary-lab
+      uid: fd985381-bbda-46a5-8492-0ce35035df24
+  - ip: 10.244.0.38
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-blue-695976f96d-zjk9q
+      namespace: k8s-bg-canary-lab
+      uid: 77dd689c-48e7-4bf3-92e9-2ab81a18ceb0
+  - ip: 10.244.0.39
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-blue-695976f96d-8279j
+      namespace: k8s-bg-canary-lab
+      uid: f21f2da1-da2c-4f36-9995-ebb689d18997
+  ports:
+  - port: 8080
+    protocol: TCP

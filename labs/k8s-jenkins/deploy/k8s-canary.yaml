@@ -1,0 +1,150 @@
+# 基于 labs/java-cicd/deploy/k8s-canary.yaml 的可执行副本。
+# 差异：独立命名空间、具体镜像标签、imagePullPolicy、prod 探针与 Secret、
+# APP_VERSION / GIT_SHA。稳定版 9 副本、金丝雀 1 副本，共用 Service，
+# selector 只有 app: cicd-demo，靠副本数近似分流。
+# 原清单仍保留 STABLE_SHA / CANARY_SHA，本目录不改原文件。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-stable
+  namespace: k8s-bg-canary-lab
+  labels:
+    app: cicd-demo
+    track: stable
+spec:
+  replicas: 9
+  selector:
+    matchLabels:
+      app: cicd-demo
+      track: stable
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        track: stable
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:k8s-stable
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+            - name: GIT_SHA
+              value: k8s-stable
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: APP_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cicd-demo-secret
+                  key: api-token
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 5"]
+          resources:
+            requests:
+              memory: "96Mi"
+              cpu: "20m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-canary
+  namespace: k8s-bg-canary-lab
+  labels:
+    app: cicd-demo
+    track: canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cicd-demo
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        track: canary
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:k8s-canary
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+            - name: GIT_SHA
+              value: k8s-canary
+            - name: APP_VERSION
+              value: "1.1.0"
+            - name: APP_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cicd-demo-secret
+                  key: api-token
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 5"]
+          resources:
+            requests:
+              memory: "96Mi"
+              cpu: "20m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cicd-demo
+  namespace: k8s-bg-canary-lab
+spec:
+  selector:
+    app: cicd-demo
+  ports:
+    - port: 80
+      targetPort: 8080

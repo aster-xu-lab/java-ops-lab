@@ -1,0 +1,73 @@
+===== original blue-green after kind load =====
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cicd-demo-blue    0/3     3            0           40s
+deployment.apps/cicd-demo-green   0/3     3            0           40s
+
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/cicd-demo-blue-f5485cc58-b9cr2    0/1     Running   0          40s
+pod/cicd-demo-blue-f5485cc58-f5vtk    0/1     Running   0          40s
+pod/cicd-demo-blue-f5485cc58-mf8wq    0/1     Running   0          40s
+pod/cicd-demo-green-5996f5866-lv8x5   0/1     Running   0          40s
+pod/cicd-demo-green-5996f5866-qcw6h   0/1     Running   0          40s
+pod/cicd-demo-green-5996f5866-s8st4   0/1     Running   0          40s
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/cicd-demo   ClusterIP   10.96.114.135   <none>        80/TCP    40s
+--- service selector ---
+selector={"app":"cicd-demo","color":"blue"}
+--- endpoints ---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  creationTimestamp: "2026-12-21T03:56:18Z"
+  name: cicd-demo
+  namespace: k8s-bg-canary-orig
+  resourceVersion: "947"
+  uid: 1e91721a-ace2-4e17-922c-9aad45bcccce
+subsets:
+- notReadyAddresses:
+  - ip: 10.244.0.21
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-blue-f5485cc58-mf8wq
+      namespace: k8s-bg-canary-orig
+      uid: 80b3e3ad-8b52-4cdc-b496-89f79965d8db
+  - ip: 10.244.0.22
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-blue-f5485cc58-b9cr2
+      namespace: k8s-bg-canary-orig
+      uid: f307deb5-85c8-4ef1-83c5-c4361356b31e
+  - ip: 10.244.0.23
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-blue-f5485cc58-f5vtk
+      namespace: k8s-bg-canary-orig
+      uid: 67472156-8de1-49ce-b2c9-836a2a3cffc8
+  ports:
+  - port: 8080
+    protocol: TCP
+--- blue describe events ---
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  40s                default-scheduler  Successfully assigned k8s-bg-canary-orig/cicd-demo-blue-f5485cc58-b9cr2 to k8s-jenkins-lab-control-plane
+  Normal   Pulled     39s                kubelet            spec.containers{cicd-demo}: Container image "cicd-demo:BLUE_SHA" already present on machine
+  Normal   Created    39s                kubelet            spec.containers{cicd-demo}: Created container: cicd-demo
+  Normal   Started    39s                kubelet            spec.containers{cicd-demo}: Started container cicd-demo
+  Warning  Unhealthy  38s (x2 over 39s)  kubelet            spec.containers{cicd-demo}: Readiness probe failed: Get "http://10.244.0.22:8080/actuator/health/readiness": dial tcp 10.244.0.22:8080: connect: connection refused
+  Warning  Unhealthy  8s (x3 over 27s)   kubelet            spec.containers{cicd-demo}: Readiness probe failed: HTTP probe failed with statuscode: 503
+--- blue in-pod readiness/version ---
+HTTP/1.1 503 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 03:56:58 GMT
+Connection: close
+
+{"status":"DOWN"}
+{"name":"cicd-demo","version":"1.0.0","gitSha":"local","profiles":["prod"],"apiTokenConfigured":false}
+--- green in-pod version ---
+{"name":"cicd-demo","version":"1.0.0","gitSha":"local","profiles":["prod"],"apiTokenConfigured":false}

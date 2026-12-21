@@ -1,0 +1,3 @@
+deployment.apps/cicd-demo-blue created
+deployment.apps/cicd-demo-green created
+service/cicd-demo created

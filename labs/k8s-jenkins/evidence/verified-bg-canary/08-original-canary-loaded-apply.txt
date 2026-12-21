@@ -1,0 +1,3 @@
+deployment.apps/cicd-demo-stable created
+deployment.apps/cicd-demo-canary created
+service/cicd-demo created
