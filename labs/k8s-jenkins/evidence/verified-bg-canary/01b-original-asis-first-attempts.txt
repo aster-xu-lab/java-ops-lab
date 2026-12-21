@@ -1,0 +1,23 @@
+# 原清单 as-is 的前两次尝试（Asia/Shanghai 2026-12-21 11:23–11:27）
+# 当时 kind 节点上还没有 cicd-demo:BLUE_SHA / STABLE_SHA。
+# 第三次脚本重跑时，节点已残留这些标签，所以 02/04 文件里 Pod 变成 Running，不能再当成“镜像不存在”。
+
+===== 第一次：原蓝绿 as-is，apply 后约 12s =====
+# 时间：2026-12-21T03:23:51Z 起
+deployment.apps/cicd-demo-blue    0/3
+deployment.apps/cicd-demo-green   0/3
+pod 状态：ContainerCreating
+事件：Pulling image "cicd-demo:BLUE_SHA"
+随后删除命名空间超时，因为拉镜像中的 Pod 卡在 Terminating。
+
+===== 第二次：原蓝绿 as-is，apply 后约 35s =====
+# 时间：2026-12-21T03:27:00Z 起
+pod/cicd-demo-blue-f5485cc58-cgndh    0/1     ErrImagePull
+其余 blue/green Pod 仍为 ContainerCreating
+事件：Pulling image "cicd-demo:BLUE_SHA"
+
+===== 第二次：原金丝雀 as-is，apply 后约 35s =====
+# 时间：2026-12-21T03:27:41Z 起
+stable 0/9，canary 0/1
+Pod 状态：ContainerCreating
+事件：Pulling image "cicd-demo:STABLE_SHA"

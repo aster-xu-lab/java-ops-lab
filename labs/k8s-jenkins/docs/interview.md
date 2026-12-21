@@ -1,7 +1,7 @@
 # Kubernetes 与 Jenkins 面试题与参考答案
 
-配合阅读：`labs/k8s-jenkins/README.md`、`deploy/`、`evidence/verified/`、原清单 `labs/java-cicd/deploy/k8s-rolling.yaml`、原 `labs/java-cicd/ci/Jenkinsfile`。  
-答题尽量落到本次本地 kind / Jenkins 记录，避免只背名词。数字只描述 2026-12-21 这次运行。
+配合阅读：`labs/k8s-jenkins/README.md`、`docs/blue-green-canary.md`、`deploy/`、`evidence/verified/`、`evidence/verified-bg-canary/`、原清单 `labs/java-cicd/deploy/`、原 `labs/java-cicd/ci/Jenkinsfile`。  
+答题尽量落到本地 kind / Jenkins 记录，避免只背名词。滚动数字描述 2026-12-21 上午那次运行；蓝绿、金丝雀和 Jenkins 镜像数字描述同日下午那次运行。
 
 ---
 
@@ -114,10 +114,10 @@ Jenkinsfile 能进仓库，不等于控制器已经具备插件、凭据和安�
 ### Q12. 本次 Jenkins 实际跑过哪些步骤？哪些没跑？
 
 **参考答案：**  
-跑过：检出当前分支、`./mvnw -B verify`、8 个测试失败 0、JaCoCo `All coverage checks have been met.`、记录 JUnit、归档 JAR。没跑：Image 阶段，因为条件是 `fileExists('/usr/bin/docker')`，Jenkins 容器内没有 docker，日志为 `Stage "Image" skipped due to when conditional`。宿主机 Docker 构建镜像是另一条路径，不能说成 Jenkins 已经构建镜像。
+上午那次跑过：检出当前分支、`./mvnw -B verify`、8 个测试失败 0、JaCoCo `All coverage checks have been met.`、记录 JUnit、归档 JAR。当时没跑 Image 阶段，因为条件是 `fileExists('/usr/bin/docker')`，Jenkins 容器内没有 docker，日志为 `Stage "Image" skipped due to when conditional`。下午给容器挂上宿主机 docker.sock，并放入 `/usr/bin/docker` 后，同一份原 Jenkinsfile 执行了 `docker build -t cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f .`，build `SUCCESS`。这仍然不是容器内独立 dockerd，也没有把镜像部署到集群。
 
 **追问：** Jenkins 和 GitHub Actions 在本仓库怎么分工？  
-`main` 上可重复的门禁目前以 GitHub Actions 为准。Jenkins 这次证明原 Jenkinsfile 能在本地控制器执行 Maven 门禁。两者都还没有接到真实制品库和生产发布审批。
+`main` 上可重复的门禁目前以 GitHub Actions 为准。Jenkins 上午证明原 Jenkinsfile 能在本地控制器执行 Maven 门禁，下午又证明在提供 docker CLI 和宿主机 Docker 后能构建镜像。两者都还没有接到真实制品库和生产发布审批。
 
 ### Q13. Jenkins 凭据和 Kubernetes Secret 在本实验里分别怎么处理？
 
@@ -153,10 +153,10 @@ Jenkins 只完成了 Maven verify，没有把镜像部署到 kind。构建成功
 ### Q17. 滚动、蓝绿、金丝雀怎么选？本仓库哪些清单验证过？
 
 **参考答案：**  
-滚动省资源，但窗口期新旧并存。蓝绿切 Service selector，回滚快，代价是双倍副本。金丝雀先放少量新副本，依赖指标对比。本次只在 kind 上验证了滚动清单的可执行副本。原蓝绿、金丝雀 YAML 仍未 apply。
+滚动省资源，但窗口期新旧并存。蓝绿切 Service selector，回滚快，代价是双倍副本。金丝雀先放少量新副本，依赖指标对比。上午在 kind 上验证了滚动可执行副本。下午 apply 了原蓝绿、金丝雀清单，并落地可执行副本：蓝绿两色各 3/3，切 selector 后版本从 `k8s-blue` 变到 `k8s-green` 再切回；金丝雀 stable 9/9、canary 1/1。
 
 **追问：** 回滚时蓝绿和滚动差在哪？  
-蓝绿通常把流量切回旧颜色。滚动回滚是再做一次反向滚动，中间仍可能新旧并存。
+蓝绿通常把流量切回旧颜色。本次切回 blue 后，绿 Deployment 仍是 3/3。滚动回滚是再做一次反向滚动，中间仍可能新旧并存。
 
 ---
 
@@ -165,4 +165,92 @@ Jenkins 只完成了 Maven verify，没有把镜像部署到 kind。构建成功
 ### Q18. 如果面试官说“讲一次你做过的 Java 服务发布和回滚”，怎么用本实验组织？
 
 **参考答案：**  
-先交代边界：本地 kind 单节点，服务是仓库里的 `cicd-demo`。然后按顺序讲：构建镜像并 load 进节点；3 副本起来后看探针和 `/api/version`；按 `maxUnavailable=0`、`maxSurge=1` 滚到 v2，窗口里 available 保持 3；`rollout undo` 后 version 回到 `1.0.0`。最后主动说限制：v1/v2 是同一镜像的两个标签，Jenkins 只跑通了 Maven 门禁，没有在 Jenkins 里完成集群发布。
+先交代边界：本地 kind 单节点，服务是仓库里的 `cicd-demo`。然后按顺序讲：构建镜像并 load 进节点；3 副本起来后看探针和 `/api/version`；按 `maxUnavailable=0`、`maxSurge=1` 滚到 v2，窗口里 available 保持 3；`rollout undo` 后 version 回到 `1.0.0`。若问蓝绿，就讲两套 Deployment 同时 Ready，改 Service selector 后 endpoint 和 `/api/version` 一起变，回滚只切回旧颜色。若问金丝雀，就讲 9:1 副本和 endpoint 里同时出现 stable 与 canary。最后主动说限制：各颜色标签是同一镜像 ID；本环境 ClusterIP 因 kube-proxy 缺 `xt_statistic` 不可用；Jenkins 能构建镜像，但没有自动发布到集群。
+
+---
+
+## 九、蓝绿
+
+### Q19. 原蓝绿清单为什么 as-is apply 后服务起不来？
+
+**参考答案：**  
+原清单镜像是 `cicd-demo:BLUE_SHA` / `GREEN_SHA`。干净 kind 节点没有这些标签，本次看到 Pod `ErrImagePull` 或 `ContainerCreating`。即便 `kind load` 同名标签，镜像默认 profile 是 `prod`，原清单又没注入 `APP_API_TOKEN`，readiness 返回 503，Deployment `0/3`。另外原清单没有 `GIT_SHA`，两色 `/api/version` 都会是 `gitSha=local`，切流也看不出版本变化。
+
+**追问：** 为什么滚动可执行副本一开始就能 Ready？  
+滚动副本显式设置了 `SPRING_PROFILES_ACTIVE=prod`、Secret 里的 Token、具体镜像标签和 `imagePullPolicy: IfNotPresent`。蓝绿可执行副本补了同样的字段，并给蓝绿分别写了 `APP_VERSION` / `GIT_SHA`。
+
+### Q20. 蓝绿切流时，副本和流量分别看到了什么？
+
+**参考答案：**  
+两色 Deployment 一直都是 `3/3`。初始 Service selector 是 `app=cicd-demo,color=blue`，endpoint 是 3 个蓝 Pod IP。对这 3 个 Ready endpoint 轮询 100 次，全部 `version=1.0.0`、`gitSha=k8s-blue`。把 selector 改成 `color=green` 后，endpoint 换成 3 个绿 Pod，100 次都是 `1.1.0` / `k8s-green`。回滚只把 selector 改回 blue，绿副本没有删。
+
+**追问 1：** 为什么这次不说“Service 把 100% 流量切过去了”？  
+本环境 kube-proxy 无法编程 ClusterIP，访问 `http://cicd-demo` 超时。记录的是 selector 变化、Ready endpoint 集合变化，以及直连这些 endpoint 的版本。这能证明入口后端已经换色，但不能证明 kube-proxy 负载均衡本身。
+
+**追问 2：** 蓝绿为什么比滚动更耗资源？  
+切流前两套副本同时在。本次同时看到 6 个 Ready Pod。滚动稳态通常只有期望副本数，最多临时 surge 1 个。
+
+### Q21. 蓝绿回滚为什么通常比滚动快？这次看到了什么？
+
+**参考答案：**  
+旧颜色进程还在，回滚主要是改入口。本次从 green 切回 blue 后，探针仍 UP，100 次版本回到 `k8s-blue`，没有再做一轮 Pod 替换。滚动回滚要再走一遍新旧并存窗口。
+
+**追问：** 蓝绿回滚后旧颜色要留多久？  
+至少留过观察窗口。留太短，再出问题就只能重新拉起；留太长浪费那 3 个绿副本。本次演示结束时没有做缩容观察。
+
+---
+
+## 十、金丝雀
+
+### Q22. 原金丝雀清单 9:1 是什么意思？as-is 结果如何？
+
+**参考答案：**  
+稳定版 9 副本、金丝雀 1 副本，共用一个 Service，selector 只有 `app: cicd-demo`，想用副本数近似 10% 流量。原清单 as-is 时镜像是 `STABLE_SHA` / `CANARY_SHA`，本次同样拉镜像失败。load 同名标签后 10 个 Pod Running，但全部因为 prod 缺 Token 而不 Ready。
+
+**追问：** 9:1 为什么不等于精确 10%？  
+kube-proxy 按连接或随机选 endpoint，短样本会抖；还可能有会话粘滞。精确百分比通常要 Ingress、网关或网格按权重分流。
+
+### Q23. 可执行金丝雀这次看到了哪些副本和版本现象？
+
+**参考答案：**  
+`cicd-demo-stable` `9/9`，`cicd-demo-canary` `1/1`。Service selector 为 `app=cicd-demo`，endpoint 列出 10 个地址。对这 10 个 Ready endpoint 轮询 100 次：`k8s-stable` 90 次，`k8s-canary` 10 次。把 canary 缩到 0 后，endpoint 只剩 9 个 stable，100 次都是 `1.0.0` / `k8s-stable`。
+
+**追问 1：** 为什么不能拿 `kubectl port-forward svc/cicd-demo` 的 100 次结果讲分流？  
+port-forward 会固定到某一个后端 Pod。本次早期误用时，金丝雀 100 次全是 stable，看起来像 0% 金丝雀，其实只是采样方法错了。
+
+**追问 2：** 90/10 能不能写成生产金丝雀效果？  
+不能。这是按 Ready endpoint 轮询得到的计数，用来证明 canary Pod 已经进入 Service 后端。它不是 ClusterIP 实测比例，也没有错误率或延迟对比。
+
+### Q24. 金丝雀失败时怎么回滚？和蓝绿有何不同？
+
+**参考答案：**  
+金丝雀回滚是把新版本流量拿掉：副本数近似方案里就是把 canary Deployment 缩到 0，或把权重打回 0。蓝绿回滚是入口切回旧颜色，新旧两套都可以继续留着。滚动回滚则是再滚回上一模板。无论哪种，都要确认 Ready endpoint 里已经没有问题版本。
+
+---
+
+## 十一、Jenkins 镜像与 ClusterIP 限制
+
+### Q25. 为什么给 Jenkins 挂 docker.sock 就能跑通 Image 阶段？
+
+**参考答案：**  
+原 Jenkinsfile 只检查 `/usr/bin/docker` 是否存在，然后执行 `docker build`。默认 Jenkins 镜像没有 docker CLI，所以上次跳过。这次把宿主机 docker.sock 挂进容器，并放入 docker CLI 后，jenkins 用户能访问宿主机 Docker 29.1.3。日志出现 `docker build -t cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f .`，最终 `Successfully tagged`，build `SUCCESS`，耗时 22203 ms。
+
+**追问 1：** 这算不算 Jenkins 容器里有 Docker 引擎？  
+不算。容器里只有 CLI，真正 build 的是宿主机 dockerd。限制是 Jenkins 获得了宿主机 Docker 权限，镜像也不会自动进入 kind。
+
+**追问 2：** 为什么 Jenkins 打出的镜像 ID 和上午宿主机镜像一样？  
+当次 Dockerfile 和构建上下文没变，Docker 使用了缓存，ID 仍是 `sha256:54ef85d2e4c17b75c7fc5070147154aca4b47a33dea7a8f055d58d25d49c6bd5`。标签变成了 Git SHA，不代表又做出一份不同字节的业务镜像。
+
+### Q26. 本地 kind 上 Service ClusterIP 不通，你会怎么查？
+
+**参考答案：**  
+先分清是 DNS、endpoint 还是 kube-proxy。本次 Pod IP 互通，`curl` 蓝 Pod 访问绿 Pod IP 能返回 `k8s-green`；但 ClusterIP 和 Service DNS 超时。再看 kube-proxy 日志，反复 `Failed to execute iptables-restore`，原因是 `Extension statistic revision 0 not supported, missing kernel module`。节点上手动加 `-m statistic` 规则同样失败。结论是这台环境的内核缺少 kube-proxy 负载均衡需要的 `xt_statistic`，不是应用没起来。
+
+**追问：** 这种环境还能不能练发布？  
+能练 Deployment 副本、探针、selector 和 endpoint。不能把 ClusterIP 访问成功或精确流量百分比写成已验证。滚动实验上次用 port-forward，不依赖 ClusterIP，所以仍然可以复现。
+
+### Q27. Jenkins 构建出镜像之后，怎样才算发布完成？
+
+**参考答案：**  
+至少还要：给镜像一个集群能用的名字、`kind load` 或推到仓库、更新 Deployment 或蓝绿/金丝雀清单、等 Ready、看探针和 `/api/version`。本次 Jenkins 停在宿主机出现 `cicd-demo:<git sha>`，没有自动 load，也没有 kubectl apply。构建成功不等于发布成功。
+

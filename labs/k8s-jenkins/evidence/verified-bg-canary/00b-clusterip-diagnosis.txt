@@ -1,0 +1,31 @@
+===== ClusterIP 诊断 =====
+2026-12-21T03:53:59Z
+I1221 03:53:24.964413       1 shared_informer.go:313] Waiting for caches to sync for service config
+I1221 03:53:24.964455       1 shared_informer.go:313] Waiting for caches to sync for node config
+I1221 03:53:25.065427       1 shared_informer.go:320] Caches are synced for node config
+I1221 03:53:25.065440       1 shared_informer.go:320] Caches are synced for endpoint slice config
+I1221 03:53:25.065456       1 shared_informer.go:320] Caches are synced for service config
+E1221 03:53:25.141959       1 proxier.go:1564] "Failed to execute iptables-restore" err=<
+	exit status 4: Warning: Extension statistic revision 0 not supported, missing kernel module?
+	iptables-restore v1.8.9 (nf_tables): 
+	line 44: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-KYYEE3P4XKDL3COC
+	line 45: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-KYYEE3P4XKDL3COC
+	line 55: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-TCOU7JCQXEZGVUNU
+	line 63: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-ERIFXISQEP7F7OF4
+	line 71: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-JD5MR3NA4I4DYORP
+ > ipFamily="IPv4"
+I1221 03:53:25.141996       1 proxier.go:833] "Sync failed" ipFamily="IPv4" retryingTime="30s"
+E1221 03:53:55.229821       1 proxier.go:1564] "Failed to execute iptables-restore" err=<
+	exit status 4: Warning: Extension statistic revision 0 not supported, missing kernel module?
+	iptables-restore v1.8.9 (nf_tables): 
+	line 44: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-KYYEE3P4XKDL3COC
+	line 45: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-KYYEE3P4XKDL3COC
+	line 55: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-TCOU7JCQXEZGVUNU
+	line 63: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-ERIFXISQEP7F7OF4
+	line 71: RULE_APPEND failed (No such file or directory): rule in chain KUBE-SVC-JD5MR3NA4I4DYORP
+ > ipFamily="IPv4"
+I1221 03:53:55.229872       1 proxier.go:833] "Sync failed" ipFamily="IPv4" retryingTime="30s"
+--- curl ClusterIP ---
+
+--- curl pod IP ---
+{"name":"cicd-demo","version":"1.1.0","gitSha":"k8s-green","profiles":["prod"],"apiTokenConfigured":true}

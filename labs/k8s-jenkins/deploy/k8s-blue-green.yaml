@@ -1,0 +1,151 @@
+# 基于 labs/java-cicd/deploy/k8s-blue-green.yaml 的可执行副本。
+# 差异：独立命名空间、具体镜像标签、imagePullPolicy、prod 探针与 Secret、
+# APP_VERSION / GIT_SHA，便于切流后用 /api/version 观察流量落点。
+# 原清单仍保留 BLUE_SHA / GREEN_SHA，本目录不改原文件。
+# Service 初始 selector 指向 blue；切流与回滚由脚本改 selector。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-blue
+  namespace: k8s-bg-canary-lab
+  labels:
+    app: cicd-demo
+    color: blue
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cicd-demo
+      color: blue
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        color: blue
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:k8s-blue
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+            - name: GIT_SHA
+              value: k8s-blue
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: APP_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cicd-demo-secret
+                  key: api-token
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 5"]
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "25m"
+            limits:
+              memory: "256Mi"
+              cpu: "300m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo-green
+  namespace: k8s-bg-canary-lab
+  labels:
+    app: cicd-demo
+    color: green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cicd-demo
+      color: green
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        color: green
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:k8s-green
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+            - name: GIT_SHA
+              value: k8s-green
+            - name: APP_VERSION
+              value: "1.1.0"
+            - name: APP_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cicd-demo-secret
+                  key: api-token
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 5"]
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "25m"
+            limits:
+              memory: "256Mi"
+              cpu: "300m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cicd-demo
+  namespace: k8s-bg-canary-lab
+spec:
+  selector:
+    app: cicd-demo
+    color: blue
+  ports:
+    - port: 80
+      targetPort: 8080

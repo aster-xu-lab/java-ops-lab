@@ -1,0 +1,118 @@
+===== original canary after kind load =====
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cicd-demo-canary   0/1     1            0           40s
+deployment.apps/cicd-demo-stable   0/9     9            0           40s
+
+NAME                                    READY   STATUS    RESTARTS   AGE
+pod/cicd-demo-canary-7f6cb88594-lsmkp   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-8jvzc   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-cbvbn   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-dt4wn   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-fgqhf   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-grggj   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-kgpsj   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-qk7m6   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-r8w8w   0/1     Running   0          40s
+pod/cicd-demo-stable-777dbf9d96-wp97f   0/1     Running   0          40s
+
+NAME                TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
+service/cicd-demo   ClusterIP   10.96.157.0   <none>        80/TCP    40s
+--- replica ---
+NAME               DESIRED   READY
+cicd-demo-canary   1         <none>
+cicd-demo-stable   9         <none>
+--- endpoints ---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  creationTimestamp: "2026-12-21T03:57:45Z"
+  name: cicd-demo
+  namespace: k8s-bg-canary-orig
+  resourceVersion: "1362"
+  uid: 18f9c4f2-4712-4154-acbd-88d3a6c9fad8
+subsets:
+- notReadyAddresses:
+  - ip: 10.244.0.27
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-fgqhf
+      namespace: k8s-bg-canary-orig
+      uid: 4a69f774-70b9-4be7-81d2-0f057ce3ba17
+  - ip: 10.244.0.28
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-canary-7f6cb88594-lsmkp
+      namespace: k8s-bg-canary-orig
+      uid: dc17bf16-3a13-4dd1-821e-326635ef54f9
+  - ip: 10.244.0.29
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-qk7m6
+      namespace: k8s-bg-canary-orig
+      uid: 11630aad-e35d-4e6a-b2a9-3f4326a6931f
+  - ip: 10.244.0.30
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-cbvbn
+      namespace: k8s-bg-canary-orig
+      uid: eee139c8-2e29-4a85-a157-66d317d1f9dc
+  - ip: 10.244.0.31
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-dt4wn
+      namespace: k8s-bg-canary-orig
+      uid: facb5c9d-9d41-481a-b1e0-6e308280095b
+  - ip: 10.244.0.32
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-kgpsj
+      namespace: k8s-bg-canary-orig
+      uid: 832a5b78-f951-4e84-bbda-ce130e6da0b3
+  - ip: 10.244.0.33
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-grggj
+      namespace: k8s-bg-canary-orig
+      uid: 92d29a4e-02ee-48fc-8534-5cfa688d42c1
+  - ip: 10.244.0.34
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-wp97f
+      namespace: k8s-bg-canary-orig
+      uid: fc6459c6-ba71-4b56-818e-b06a9ccaa16c
+  - ip: 10.244.0.35
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-r8w8w
+      namespace: k8s-bg-canary-orig
+      uid: 207ce0fe-c315-408c-b080-1eebaa8f7d1a
+  - ip: 10.244.0.36
+    nodeName: k8s-jenkins-lab-control-plane
+    targetRef:
+      kind: Pod
+      name: cicd-demo-stable-777dbf9d96-8jvzc
+      namespace: k8s-bg-canary-orig
+      uid: 294c4768-0f79-484b-9749-332ced8123e1
+  ports:
+  - port: 8080
+    protocol: TCP
+--- stable in-pod readiness/version ---
+HTTP/1.1 503 
+Content-Type: application/vnd.spring-boot.actuator.v3+json
+Transfer-Encoding: chunked
+Date: Mon, 21 Dec 2026 03:58:25 GMT
+Connection: close
+
+{"status":"DOWN"}
+{"name":"cicd-demo","version":"1.0.0","gitSha":"local","profiles":["prod"],"apiTokenConfigured":false}
+--- canary in-pod version ---
+{"name":"cicd-demo","version":"1.0.0","gitSha":"local","profiles":["prod"],"apiTokenConfigured":false}

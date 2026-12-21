@@ -1,0 +1,72 @@
+===== original canary as-is =====
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cicd-demo-canary   0/1     1            0           35s
+deployment.apps/cicd-demo-stable   0/9     9            0           35s
+
+NAME                                    READY   STATUS              RESTARTS   AGE
+pod/cicd-demo-canary-7f6cb88594-j7sx6   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-88kfv   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-9t2sk   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-bmtlf   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-fhtx4   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-frn45   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-jxdm2   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-lp5qk   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-twfzg   0/1     ContainerCreating   0          35s
+pod/cicd-demo-stable-777dbf9d96-zlcvh   0/1     ContainerCreating   0          35s
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/cicd-demo   ClusterIP   10.96.219.141   <none>        80/TCP    35s
+--- describe first stable pod ---
+Name:             cicd-demo-stable-777dbf9d96-88kfv
+Namespace:        k8s-bg-canary-orig
+Priority:         0
+Service Account:  default
+Node:             k8s-jenkins-lab-control-plane/172.18.0.2
+Start Time:       Mon, 21 Dec 2026 03:55:22 +0000
+Labels:           app=cicd-demo
+                  pod-template-hash=777dbf9d96
+                  track=stable
+Annotations:      <none>
+Status:           Pending
+IP:               
+IPs:              <none>
+Controlled By:    ReplicaSet/cicd-demo-stable-777dbf9d96
+Containers:
+  cicd-demo:
+    Container ID:   
+    Image:          cicd-demo:STABLE_SHA
+    Image ID:       
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ContainerCreating
+    Ready:          False
+    Restart Count:  0
+    Readiness:      http-get http://:8080/actuator/health/readiness delay=0s timeout=1s period=10s successThreshold=1 failureThreshold=3
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-bgnvm (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-bgnvm:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  35s   default-scheduler  Successfully assigned k8s-bg-canary-orig/cicd-demo-stable-777dbf9d96-88kfv to k8s-jenkins-lab-control-plane
+  Normal  Pulling    35s   kubelet            spec.containers{cicd-demo}: Pulling image "cicd-demo:STABLE_SHA"
