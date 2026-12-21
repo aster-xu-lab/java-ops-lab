@@ -1,12 +1,15 @@
 ===== host images matching cicd-demo =====
-cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd 54ef85d2e4c1 32 minutes ago
-cicd-demo:BLUE_SHA 54ef85d2e4c1 32 minutes ago
-cicd-demo:CANARY_SHA 54ef85d2e4c1 32 minutes ago
-cicd-demo:GREEN_SHA 54ef85d2e4c1 32 minutes ago
-cicd-demo:STABLE_SHA 54ef85d2e4c1 32 minutes ago
-cicd-demo:k8s-blue 54ef85d2e4c1 32 minutes ago
-cicd-demo:k8s-canary 54ef85d2e4c1 32 minutes ago
-cicd-demo:k8s-green 54ef85d2e4c1 32 minutes ago
-cicd-demo:k8s-stable 54ef85d2e4c1 32 minutes ago
-===== inspect cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd =====
-id=sha256:54ef85d2e4c17b75c7fc5070147154aca4b47a33dea7a8f055d58d25d49c6bd5 tags=["cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd","cicd-demo:BLUE_SHA","cicd-demo:CANARY_SHA","cicd-demo:GREEN_SHA","cicd-demo:STABLE_SHA","cicd-demo:k8s-blue","cicd-demo:k8s-canary","cicd-demo:k8s-green","cicd-demo:k8s-stable"] created=2026-12-21T03:29:21.700464774Z
+cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd 54ef85d2e4c1 36 minutes ago
+cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f 54ef85d2e4c1 36 minutes ago
+cicd-demo:BLUE_SHA 54ef85d2e4c1 36 minutes ago
+cicd-demo:CANARY_SHA 54ef85d2e4c1 36 minutes ago
+cicd-demo:GREEN_SHA 54ef85d2e4c1 36 minutes ago
+cicd-demo:STABLE_SHA 54ef85d2e4c1 36 minutes ago
+cicd-demo:k8s-blue 54ef85d2e4c1 36 minutes ago
+cicd-demo:k8s-canary 54ef85d2e4c1 36 minutes ago
+cicd-demo:k8s-green 54ef85d2e4c1 36 minutes ago
+cicd-demo:k8s-stable 54ef85d2e4c1 36 minutes ago
+cicd-demo:k8s-v1 54ef85d2e4c1 36 minutes ago
+cicd-demo:k8s-v2 54ef85d2e4c1 36 minutes ago
+===== inspect cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f =====
+id=sha256:54ef85d2e4c17b75c7fc5070147154aca4b47a33dea7a8f055d58d25d49c6bd5 tags=["cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd","cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f","cicd-demo:BLUE_SHA","cicd-demo:CANARY_SHA","cicd-demo:GREEN_SHA","cicd-demo:STABLE_SHA","cicd-demo:k8s-blue","cicd-demo:k8s-canary","cicd-demo:k8s-green","cicd-demo:k8s-stable","cicd-demo:k8s-v1","cicd-demo:k8s-v2"] created=2026-12-21T03:29:21.700464774Z

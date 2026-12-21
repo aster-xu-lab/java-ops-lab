@@ -44,7 +44,7 @@ kubectl -n k8s-bg-canary-lab get deploy cicd-demo-stable cicd-demo-canary
 
 ## 2026-12-21 当次结果（只对这次运行有效）
 
-验证时间约 11:54–12:04（Asia/Shanghai）。
+验证时间约 11:54–12:05（Asia/Shanghai）。Jenkins 在提交 `4bcf291` 之后复跑，镜像标签对应该提交。
 
 | 步骤 | 结果 |
 |------|------|
@@ -56,7 +56,7 @@ kubectl -n k8s-bg-canary-lab get deploy cicd-demo-stable cicd-demo-canary
 | 可执行金丝雀 | stable 9/9，canary 1/1，Service selector 只有 `app=cicd-demo`，endpoint 共 10 个 |
 | 金丝雀 endpoint 轮询 | 100 次中 stable 90、canary 10 |
 | 金丝雀回滚 | canary replicas=0 后，100 次都是 `1.0.0` / `k8s-stable` |
-| Jenkins Image | `docker build -t cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd .` 成功，build `SUCCESS` |
+| Jenkins Image | `docker build -t cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f .` 成功，build `SUCCESS`，耗时 22203 ms |
 
 `k8s-blue` / `k8s-green` / `k8s-stable` / `k8s-canary` 以及 Jenkins 打出的 SHA 标签，当次都指向同一镜像 ID `sha256:54ef85d2e4c17b75c7fc5070147154aca4b47a33dea7a8f055d58d25d49c6bd5`。版本差异来自环境变量。
 

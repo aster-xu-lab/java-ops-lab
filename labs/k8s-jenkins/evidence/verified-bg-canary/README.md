@@ -33,9 +33,9 @@
 |------|------|
 | `jenkins-image-docker-in-container.txt` | 容器内 `/usr/bin/docker` 可访问宿主机 Docker 29.1.3 |
 | `jenkins-image-console.txt` | 原 Jenkinsfile 全流程日志，含 `docker build` |
-| `jenkins-image-build-api.json` | build 1 `SUCCESS`，耗时 21676 ms，测试 8/0 |
+| `jenkins-image-build-api.json` | build 1 `SUCCESS`，耗时 22203 ms，测试 8/0，检出 `4bcf291` |
 | `jenkins-image-test-report.json` | 8 通过，0 失败 |
-| `jenkins-image-host-images.txt` | 宿主机出现 `cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd` |
+| `jenkins-image-host-images.txt` | 宿主机出现 `cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f` |
 
 ## 滚动回归
 

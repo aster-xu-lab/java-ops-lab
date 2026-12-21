@@ -114,7 +114,7 @@ Jenkinsfile 能进仓库，不等于控制器已经具备插件、凭据和安�
 ### Q12. 本次 Jenkins 实际跑过哪些步骤？哪些没跑？
 
 **参考答案：**  
-上午那次跑过：检出当前分支、`./mvnw -B verify`、8 个测试失败 0、JaCoCo `All coverage checks have been met.`、记录 JUnit、归档 JAR。当时没跑 Image 阶段，因为条件是 `fileExists('/usr/bin/docker')`，Jenkins 容器内没有 docker，日志为 `Stage "Image" skipped due to when conditional`。下午给容器挂上宿主机 docker.sock，并放入 `/usr/bin/docker` 后，同一份原 Jenkinsfile 执行了 `docker build -t cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd .`，build `SUCCESS`。这仍然不是容器内独立 dockerd，也没有把镜像部署到集群。
+上午那次跑过：检出当前分支、`./mvnw -B verify`、8 个测试失败 0、JaCoCo `All coverage checks have been met.`、记录 JUnit、归档 JAR。当时没跑 Image 阶段，因为条件是 `fileExists('/usr/bin/docker')`，Jenkins 容器内没有 docker，日志为 `Stage "Image" skipped due to when conditional`。下午给容器挂上宿主机 docker.sock，并放入 `/usr/bin/docker` 后，同一份原 Jenkinsfile 执行了 `docker build -t cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f .`，build `SUCCESS`。这仍然不是容器内独立 dockerd，也没有把镜像部署到集群。
 
 **追问：** Jenkins 和 GitHub Actions 在本仓库怎么分工？  
 `main` 上可重复的门禁目前以 GitHub Actions 为准。Jenkins 上午证明原 Jenkinsfile 能在本地控制器执行 Maven 门禁，下午又证明在提供 docker CLI 和宿主机 Docker 后能构建镜像。两者都还没有接到真实制品库和生产发布审批。
@@ -233,7 +233,7 @@ port-forward 会固定到某一个后端 Pod。本次早期误用时，金丝雀
 ### Q25. 为什么给 Jenkins 挂 docker.sock 就能跑通 Image 阶段？
 
 **参考答案：**  
-原 Jenkinsfile 只检查 `/usr/bin/docker` 是否存在，然后执行 `docker build`。默认 Jenkins 镜像没有 docker CLI，所以上次跳过。这次把宿主机 docker.sock 挂进容器，并放入 docker CLI 后，jenkins 用户能访问宿主机 Docker 29.1.3。日志出现 `docker build -t cicd-demo:2c62b083076aba1c30109f58bb4ae92dffcf9cdd .`，最终 `Successfully tagged`，build `SUCCESS`，耗时 21676 ms。
+原 Jenkinsfile 只检查 `/usr/bin/docker` 是否存在，然后执行 `docker build`。默认 Jenkins 镜像没有 docker CLI，所以上次跳过。这次把宿主机 docker.sock 挂进容器，并放入 docker CLI 后，jenkins 用户能访问宿主机 Docker 29.1.3。日志出现 `docker build -t cicd-demo:4bcf291d2be1bf8f56d9d817ec76a6d4810a752f .`，最终 `Successfully tagged`，build `SUCCESS`，耗时 22203 ms。
 
 **追问 1：** 这算不算 Jenkins 容器里有 Docker 引擎？  
 不算。容器里只有 CLI，真正 build 的是宿主机 dockerd。限制是 Jenkins 获得了宿主机 Docker 权限，镜像也不会自动进入 kind。
