@@ -1,0 +1,50 @@
+>>> Performing hash slots allocation on 6 nodes...
+Master[0] -> Slots 0 - 5460
+Master[1] -> Slots 5461 - 10922
+Master[2] -> Slots 10923 - 16383
+Adding replica 127.0.0.1:7305 to 127.0.0.1:7301
+Adding replica 127.0.0.1:7306 to 127.0.0.1:7302
+Adding replica 127.0.0.1:7304 to 127.0.0.1:7303
+>>> Trying to optimize slaves allocation for anti-affinity
+[WARNING] Some slaves are in the same host as their master
+M: 0026a9916e4711e4bb65e709383501692ade5196 127.0.0.1:7301
+   slots:[0-5460] (5461 slots) master
+M: 32efd76f89cfeafb0953424dc3a85055cfeef1c7 127.0.0.1:7302
+   slots:[5461-10922] (5462 slots) master
+M: 682a3461517714b09495ff67d7f4991c8904ded9 127.0.0.1:7303
+   slots:[10923-16383] (5461 slots) master
+S: 94e447791a02109d77fcacfe5bdcfccf8b438637 127.0.0.1:7304
+   replicates 0026a9916e4711e4bb65e709383501692ade5196
+S: 256b38fb2dda02e5522e2cf324e904abed151d60 127.0.0.1:7305
+   replicates 32efd76f89cfeafb0953424dc3a85055cfeef1c7
+S: e2f6d7432e77031ec595dd5e731df45c445d6dfa 127.0.0.1:7306
+   replicates 682a3461517714b09495ff67d7f4991c8904ded9
+>>> Nodes configuration updated
+>>> Assign a different config epoch to each node
+>>> Sending CLUSTER MEET messages to join the cluster
+Waiting for the cluster to join
+.
+>>> Performing Cluster Check (using node 127.0.0.1:7301)
+M: 0026a9916e4711e4bb65e709383501692ade5196 127.0.0.1:7301
+   slots:[0-5460] (5461 slots) master
+   1 additional replica(s)
+S: e2f6d7432e77031ec595dd5e731df45c445d6dfa 127.0.0.1:7306
+   slots: (0 slots) slave
+   replicates 682a3461517714b09495ff67d7f4991c8904ded9
+S: 256b38fb2dda02e5522e2cf324e904abed151d60 127.0.0.1:7305
+   slots: (0 slots) slave
+   replicates 32efd76f89cfeafb0953424dc3a85055cfeef1c7
+M: 32efd76f89cfeafb0953424dc3a85055cfeef1c7 127.0.0.1:7302
+   slots:[5461-10922] (5462 slots) master
+   1 additional replica(s)
+M: 682a3461517714b09495ff67d7f4991c8904ded9 127.0.0.1:7303
+   slots:[10923-16383] (5461 slots) master
+   1 additional replica(s)
+S: 94e447791a02109d77fcacfe5bdcfccf8b438637 127.0.0.1:7304
+   slots: (0 slots) slave
+   replicates 0026a9916e4711e4bb65e709383501692ade5196
+[OK] All nodes agree about slots configuration.
+>>> Check for open slots...
+>>> Check slots coverage...
+[OK] All 16384 slots covered.
+migrate cluster ready ports=7301 7302 7303 7304 7305 7306

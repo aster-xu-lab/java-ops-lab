@@ -1,0 +1,1 @@
+mode=sentinel-pool result=ok elapsedMs=224 ping=PONG key=sentinel:probe value=before-failover currentMaster=127.0.0.1:7202

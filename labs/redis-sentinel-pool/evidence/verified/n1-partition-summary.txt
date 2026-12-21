@@ -1,0 +1,4 @@
+minKey=iso:3 beforeMin=min-ok
+majGet=maj-ok majRc=0 minRc=124
+majState=ok minState=ok dropPkts=31
+--- min get ---
