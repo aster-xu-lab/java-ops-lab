@@ -1,0 +1,85 @@
+java=openjdk version "1.8.0_514"
+javac=javac 1.8.0_514
+== 04 JDK8 GC 日志 ==
+done live=32 sink=496
+--- GC 日志摘录 ---
+OpenJDK 64-Bit Server VM (25.514-b01) for linux-amd64 JRE (1.8.0_514-8u514-b01~us1-0ubuntu1~24.04.1-b01), built on Nov 19 2026 07:36:19 by "buildd" with gcc 13.3.0
+Memory: 4k page, physical 15338732k(11184024k free), swap 0k(0k free)
+CommandLine flags: -XX:InitialHeapSize=33554432 -XX:MaxHeapSize=33554432 -XX:+PrintGC -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseG1GC 
+2026-12-21T02:33:46.819+0000: 0.043: [GC pause (G1 Evacuation Pause) (young), 0.0019346 secs]
+   [Parallel Time: 1.6 ms, GC Workers: 4]
+      [GC Worker Start (ms): Min: 42.9, Avg: 42.9, Max: 42.9, Diff: 0.1]
+      [Ext Root Scanning (ms): Min: 0.3, Avg: 0.3, Max: 0.4, Diff: 0.0, Sum: 1.4]
+      [Update RS (ms): Min: 0.0, Avg: 0.0, Max: 0.0, Diff: 0.0, Sum: 0.0]
+         [Processed Buffers: Min: 0, Avg: 0.0, Max: 0, Diff: 0, Sum: 0]
+      [Scan RS (ms): Min: 0.0, Avg: 0.0, Max: 0.0, Diff: 0.0, Sum: 0.0]
+      [Code Root Scanning (ms): Min: 0.0, Avg: 0.0, Max: 0.0, Diff: 0.0, Sum: 0.0]
+      [Object Copy (ms): Min: 1.1, Avg: 1.1, Max: 1.1, Diff: 0.0, Sum: 4.3]
+      [Termination (ms): Min: 0.0, Avg: 0.0, Max: 0.0, Diff: 0.0, Sum: 0.1]
+         [Termination Attempts: Min: 1, Avg: 1.0, Max: 1, Diff: 0, Sum: 4]
+      [GC Worker Other (ms): Min: 0.0, Avg: 0.0, Max: 0.0, Diff: 0.0, Sum: 0.1]
+      [GC Worker Total (ms): Min: 1.4, Avg: 1.5, Max: 1.5, Diff: 0.1, Sum: 5.8]
+      [GC Worker End (ms): Min: 44.3, Avg: 44.3, Max: 44.3, Diff: 0.0]
+   [Code Root Fixup: 0.0 ms]
+   [Code Root Purge: 0.0 ms]
+   [Clear CT: 0.1 ms]
+jdk8_pause_lines=12
+PASS: JDK8 PrintGCDetails 可读
+== 05 JDK8 Serial/Parallel/G1 ==
+wall_ms=172 checksum=-31808 live=256
+collector=serial wall_ms=172 pause_or_gc_lines=74
+wall_ms=206 checksum=-31808 live=256
+collector=parallel wall_ms=206 pause_or_gc_lines=107
+wall_ms=170 checksum=-31808 live=256
+collector=g1 wall_ms=170 pause_or_gc_lines=195
+PASS: JDK8 三个收集器均跑完
+== 06 JDK8 CPU vs GC ==
+对比: cpu_mode YGC=0 ; gc_mode YGC=6063
+PASS: JDK8 能用 jstat 区分 CPU 与频繁 GC
+== 07 JDK8 诊断命令 ==
+===== jps -l =====
+11708 followup.jdk8.PidHold
+11741 sun.tools.jps.Jps
+===== jstat -gcutil 11708 =====
+  S0     S1     E      O      M     CCS    YGC     YGCT    FGC    FGCT     GCT   
+  0.00   0.00   6.67  22.45  57.87  57.35      0    0.000     0    0.000    0.000
+===== jcmd 11708 VM.flags =====
+11708:
+-XX:CICompilerCount=3 -XX:ConcGCThreads=1 -XX:G1HeapRegionSize=1048576 -XX:InitialHeapSize=67108864 -XX:MarkStackSize=4194304 -XX:MaxHeapSize=67108864 -XX:MaxNewSize=39845888 -XX:MinHeapDeltaBytes=1048576 -XX:NativeMemoryTracking=summary -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseG1GC 
+===== jcmd 11708 GC.heap_info =====
+11708:
+ garbage-first heap   total 65536K, used 13312K [0x00000000fc000000, 0x00000000fc100200, 0x0000000100000000)
+  region size 1024K, 2 young (2048K), 0 survivors (0K)
+ Metaspace       used 3124K, capacity 4486K, committed 4864K, reserved 1056768K
+  class space    used 326K, capacity 386K, committed 512K, reserved 1048576K
+===== jmap -histo 11708 | head =====
+
+ num     #instances         #bytes  class name
+----------------------------------------------
+   1:           467       12726904  [B
+   2:           502         470984  [I
+   3:          2149         208816  [C
+   4:           547          62936  java.lang.Class
+   5:          1613          38712  java.lang.String
+   6:           602          31392  [Ljava.lang.Object;
+   7:           220          15840  java.lang.reflect.Field
+   8:           161           5152  java.util.Hashtable$Entry
+   9:           183           4392  java.lang.StringBuilder
+  10:           108           4320  java.lang.ref.SoftReference
+  11:           260           4160  java.lang.Integer
+  12:             8           3008  java.lang.Thread
+  13:            93           2976  java.io.File
+  14:            16           2544  [Ljava.util.Hashtable$Entry;
+  15:            68           2176  java.util.concurrent.ConcurrentHashMap$Node
+  16:            56           2120  [Ljava.lang.String;
+  17:            38           1824  sun.util.locale.LocaleObjectCache$CacheEntry
+PASS: JDK8 jstat / jcmd / jmap 打到存活进程
+== 08 JDK8 调参回滚 ==
+wall_ms=76 checksum=-21800
+case=baseline wall_ms=76 pause_lines=41 flags=-Xms32m -Xmx32m -XX:+UseG1GC
+wall_ms=77 checksum=-21800
+case=candidate wall_ms=77 pause_lines=16 flags=-Xms96m -Xmx96m -XX:+UseG1GC
+wall_ms=74 checksum=-21800
+case=rollback wall_ms=74 pause_lines=40 flags=-Xms32m -Xmx32m -XX:+UseG1GC
+PASS: JDK8 完成基线 → 候选 → 回滚
+jdk8-followup: 全部通过

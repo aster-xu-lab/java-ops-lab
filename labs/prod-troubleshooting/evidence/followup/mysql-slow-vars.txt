@@ -1,0 +1,8 @@
+===== slow vars =====
+Variable_name	Value
+slow_query_log	ON
+slow_query_log_file	/var/lib/mysql/cursor-slow.log
+Variable_name	Value
+long_query_time	0.200000
+Variable_name	Value
+log_queries_not_using_indexes	ON

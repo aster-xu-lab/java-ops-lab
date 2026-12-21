@@ -1,0 +1,1 @@
+{"orderId":"ORD-1001","error":"inventory_timeout_or_unavailable","message":"I/O error on GET request for \"http://inventory-mock:8081/api/inventory/stock\": Connect timed out","elapsedMs":2039}

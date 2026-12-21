@@ -1,0 +1,10 @@
+PASS: 捕获 Java heap space，并写出 /agent/repos/java-ops-lab/labs/jvm-tuning/01-heap-oom/out/heap.hprof
+PASS: 捕获 Metaspace OOM
+PASS: 捕获 Direct buffer memory
+PASS: 已生成并解析 GC 日志
+PASS: Serial / Parallel / G1 均完成，结果见 /agent/repos/java-ops-lab/labs/jvm-tuning/05-pause-throughput/out/compare.txt
+PASS: CPU 模式 GC 安静；GC 模式 YGC 明显增加
+PASS: jstat / jcmd / jmap 均打到存活进程
+PASS: 完成 基线 → 候选 → 回滚 三轮，参数见 /agent/repos/java-ops-lab/labs/jvm-tuning/08-tune-rollback/out/cases.txt
+PASS: 捕获 StackOverflowError
+run-all: 全部通过

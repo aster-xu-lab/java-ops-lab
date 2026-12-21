@@ -1,0 +1,3 @@
+NAME                                    IMAGE                                 COMMAND                  SERVICE          CREATED         STATUS         PORTS
+drill-01-thread-pool-inventory-mock-1   drill-01-thread-pool-inventory-mock   "/__cacert_entrypoin…"   inventory-mock   7 seconds ago   Up 6 seconds   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+drill-01-thread-pool-order-query-1      drill-01-thread-pool-order-query      "/__cacert_entrypoin…"   order-query      7 seconds ago   Up 6 seconds   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp, 0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp

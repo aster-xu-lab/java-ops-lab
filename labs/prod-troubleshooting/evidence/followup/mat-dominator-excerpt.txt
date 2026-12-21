@@ -1,0 +1,8 @@
+dominator_tree first retained object:
+class jvmlab.HeapOom @ 0xffc00000  »    8  15,729,312  93.78%        java.lang.Object[2285] @ 0xffc2d7e0   JNI Global  »    9,160  105,984  0.63%        java.util.concurrent.Concur
+
+class jvmlab.HeapOom @ 0xffc00000 present=True
+15,729,312 present=True
+93.78% present=True
+Total: 500 of 9,068 entries present=True
+16,772,664 present=True

@@ -1,0 +1,10 @@
+PASS: 捕获 Java heap space，并写出 /agent/repos/java-ops-lab/labs/jvm-tuning/01-heap-oom/out/heap.hprof
+PASS: 捕获 Metaspace OOM
+PASS: 捕获 Direct buffer memory
+LAB FAILED: 04-gc-log
+LAB FAILED: 05-pause-throughput
+LAB FAILED: 06-cpu-vs-gc
+LAB FAILED: 07-diag-commands
+LAB FAILED: 08-tune-rollback
+PASS: 捕获 StackOverflowError
+run-all: 有实验失败

@@ -1,0 +1,5 @@
+Id	User	Host	db	Command	Time	State	Info
+5	event_scheduler	localhost	NULL	Daemon	32	Waiting on empty queue	NULL
+15	root	localhost	opslab_followup	Query	3	User sleep	SELECT SLEEP(8)
+17	root	localhost	opslab_followup	Query	2	updating	UPDATE orders SET payload='waiter' WHERE id=1
+18	root	localhost	NULL	Query	0	init	SHOW FULL PROCESSLIST

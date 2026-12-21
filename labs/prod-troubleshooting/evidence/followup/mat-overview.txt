@@ -1,0 +1,4 @@
+System Overview Skip to main content System Overview 
+ System Overview Heap Dump Overview Used heap dump 16 MB Number of objects 26,068 Number of classes 589 Number of class loaders 4 Number of GC roots 564 Format hprof JVM version openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing) Time 2:29:21 AM UTC Date Dec 21, 2026 Identifier size 64-bit Compressed object pointers true File path /tmp/followup-evidence/mat/heap.hprof File length 19,333,177 Total: 13 entries System Properties Thread Overview Top Consumers Class Histogram Table Of Contents Created by Eclipse Memory Analyzer
