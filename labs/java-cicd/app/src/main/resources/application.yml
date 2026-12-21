@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: cicd-demo
+  profiles:
+    default: dev
+
+server:
+  port: 8080
+  shutdown: graceful
+
+app:
+  version: 1.0.0
+  git-sha: ${GIT_SHA:local}
+  api-token: ${APP_API_TOKEN:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,apiToken
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true

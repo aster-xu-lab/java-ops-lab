@@ -1,0 +1,4 @@
+# 变更默认需要仓库所有者审阅。面试时可对照「权限与审计」。
+* @aster-xu-lab
+labs/java-cicd/ @aster-xu-lab
+.github/workflows/ @aster-xu-lab

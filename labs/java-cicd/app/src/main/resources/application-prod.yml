@@ -1,0 +1,10 @@
+# 生产：密钥只从环境变量注入，健康详情不对外暴露
+logging:
+  level:
+    root: WARN
+    com.javaops.lab.cicd: INFO
+
+management:
+  endpoint:
+    health:
+      show-details: never
