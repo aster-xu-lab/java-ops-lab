@@ -1,0 +1,5 @@
+pause_count=14
+pause_sum_ms=9.253
+pause_max_ms=2.168
+young_lines=28
+full_lines=0

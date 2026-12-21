@@ -1,0 +1,3 @@
+collector=serial wall_ms=154 pause_count=76 pause_sum_ms=82.448 pause_max_ms=3.473
+collector=parallel wall_ms=133 pause_count=79 pause_sum_ms=48.996 pause_max_ms=3.396
+collector=g1 wall_ms=106 pause_count=39 pause_sum_ms=22.735 pause_max_ms=2.721
