@@ -114,7 +114,7 @@ grep RejectedExecutionException labs/prod-troubleshooting/.run/order-app.log | t
 
 ## S03b Tomcat 工作线程被慢下游占满
 
-**现象**：详情接口 P99 到秒级，CPU 不必高，Tomcat `busy ≈ max`。思路对齐演练 01 与未合并 PR #1，本模块独立实现。
+**现象**：详情接口 P99 到秒级，CPU 不必高，Tomcat `busy ≈ max`。思路对齐演练 01 与 `labs/drill-01-thread-pool/`，本模块独立实现。
 
 **步骤**：
 

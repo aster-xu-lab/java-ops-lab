@@ -39,7 +39,7 @@
 - MAT 分析 heap dump
 - Metaspace OOM、直接内存、文件句柄耗尽、磁盘满
 - 网络分区、丢包
-- 修改未合并 PR #1
+- 修改线程池打满 Lab（`labs/drill-01-thread-pool/`）
 
 ## 数字怎么用
 

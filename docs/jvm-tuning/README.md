@@ -11,7 +11,7 @@
 
 ## 和仓库其它材料的关系
 
-`main` 上目前只有本模块。线程池打满演练在另一条未合并分支 / PR 中，本模块不依赖它。
+`main` 上已有 Java CI/CD、JVM 调优、线上排查和线程池打满 Lab。线程池打满演练见 [`labs/drill-01-thread-pool/`](../../labs/drill-01-thread-pool/README.md)，本模块不依赖它。
 
 ## 口径
 
