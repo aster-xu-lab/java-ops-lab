@@ -1,0 +1,14 @@
+mode=ordered success=0 retries=0 elapsedMs=3
+mode=ordered success=7 retries=0 elapsedMs=220
+mode=ordered success=13 retries=0 elapsedMs=421
+mode=ordered success=20 retries=0 elapsedMs=622
+mode=ordered success=27 retries=0 elapsedMs=823
+mode=ordered success=33 retries=0 elapsedMs=1023
+mode=ordered success=40 retries=0 elapsedMs=1224
+mode=ordered success=47 retries=0 elapsedMs=1424
+mode=ordered success=53 retries=0 elapsedMs=1625
+mode=ordered success=60 retries=0 elapsedMs=1825
+mode=ordered success=67 retries=0 elapsedMs=2026
+mode=ordered success=73 retries=0 elapsedMs=2226
+mode=ordered success=80 retries=0 elapsedMs=2427
+done mode=ordered success=80 retries=0 elapsedMs=2427

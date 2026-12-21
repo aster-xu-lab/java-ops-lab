@@ -1,0 +1,6 @@
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}

@@ -1,0 +1,43 @@
+== 环境 ==
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+date=2026-12-21T02:31:48Z
+== 构建两份不可变制品 ==
+built 1.0.0 sha256=cb0d07890b2ddaa5d612c9675ec3b8ee4b449bb9d3a829244095c064d2edb53a
+built 1.1.0 sha256=4f52126034c180e3455b7a9c3497649d8a51ee8d917b04d921a0141c0693ba93
+built proxy
+PASS: 1.0.0 与 1.1.0 的 JAR SHA-256 不同，制品未被覆盖
+== R1 原地发布再回滚 ==
+deployed 1.0.0 -> {"version":"1.0.0","instance":"inplace","port":19280}
+deployed 1.1.0 -> {"version":"1.1.0","instance":"inplace","port":19280}
+rollback 1.0.0 -> {"version":"1.0.0","instance":"inplace","port":19280}
+PASS: 原地发布 1.0.0 -> 1.1.0 -> 回滚 1.0.0
+== R2 蓝绿切流再切回 ==
+入口指向蓝: {"version":"1.0.0","instance":"blue","port":19281}
+切到绿: {"version":"1.1.0","instance":"green","port":19282}
+回滚到蓝: {"version":"1.0.0","instance":"blue","port":19281}
+PASS: 蓝绿切到 1.1.0 再切回 1.0.0，蓝实例全程未停
+== R3 滚动发布可见新旧并存，再滚回 ==
+-- 滚动前，两实例都是 1.0.0 --
+{"version":"1.0.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+{"version":"1.0.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+-- 只替换 A 之后，新旧并存 --
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+-- B 也替换后，全部 1.1.0 --
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.1.0","instance":"roll-b","port":19284}
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.1.0","instance":"roll-b","port":19284}
+-- 滚动回滚后，回到 1.0.0 --
+{"version":"1.0.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+{"version":"1.0.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+PASS: 滚动窗口同时看到 1.0.0 与 1.1.0，回滚后两实例都回到 1.0.0
+SUMMARY PASS=4 FAIL=0

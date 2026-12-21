@@ -1,0 +1,105 @@
+2026-12-21 02:31:51
+Full thread dump OpenJDK 64-Bit Server VM (21.0.13.0.3+1-1-24.04.1-Ubuntu mixed mode, sharing)
+                 JDK version: OpenJDK Runtime Environment (21.0.13+1) (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+
+Threads class SMR info:
+_java_thread_list=0x00007f7cf4002110, length=13, elements={
+0x00007f7d800195b0, 0x00007f7d8013f480, 0x00007f7d80140a00, 0x00007f7d801421b0,
+0x00007f7d80143800, 0x00007f7d80144db0, 0x00007f7d80146900, 0x00007f7d80147fd0,
+0x00007f7d80153e80, 0x00007f7d80157370, 0x00007f7d8015d0a0, 0x00007f7d8015ddc0,
+0x00007f7cf4000fe0
+}
+
+"main" #1 [2401] prio=5 os_prio=0 cpu=53.50ms elapsed=2.30s tid=0x00007f7d800195b0 nid=2401 waiting on condition  [0x00007f7d84dfe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13.0.3/Native Method)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13.0.3/LockSupport.java:410)
+	at lab.concurrency.LivelockDemo.main(LivelockDemo.java:41)
+
+"Reference Handler" #9 [2409] daemon prio=10 os_prio=0 cpu=0.14ms elapsed=2.28s tid=0x00007f7d8013f480 nid=2409 waiting on condition  [0x00007f7d617fe000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.13.0.3/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@21.0.13.0.3/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.13.0.3/Reference.java:208)
+
+"Finalizer" #10 [2410] daemon prio=8 os_prio=0 cpu=0.20ms elapsed=2.28s tid=0x00007f7d80140a00 nid=2410 in Object.wait()  [0x00007f7d616fe000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13.0.3/Native Method)
+	- waiting on <0x00000007248025f0> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@21.0.13.0.3/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.13.0.3/Object.java:339)
+	at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.13.0.3/NativeReferenceQueue.java:48)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.13.0.3/ReferenceQueue.java:158)
+	at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.13.0.3/NativeReferenceQueue.java:89)
+	- locked <0x00000007248025f0> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.13.0.3/Finalizer.java:173)
+
+"Signal Dispatcher" #11 [2411] daemon prio=9 os_prio=0 cpu=0.29ms elapsed=2.28s tid=0x00007f7d801421b0 nid=2411 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #12 [2412] daemon prio=9 os_prio=0 cpu=0.04ms elapsed=2.28s tid=0x00007f7d80143800 nid=2412 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #13 [2413] daemon prio=9 os_prio=0 cpu=0.14ms elapsed=2.28s tid=0x00007f7d80144db0 nid=2413 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #14 [2414] daemon prio=9 os_prio=0 cpu=10.16ms elapsed=2.28s tid=0x00007f7d80146900 nid=2414 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #16 [2415] daemon prio=9 os_prio=0 cpu=16.85ms elapsed=2.28s tid=0x00007f7d80147fd0 nid=2415 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #17 [2417] daemon prio=9 os_prio=0 cpu=0.07ms elapsed=2.27s tid=0x00007f7d80153e80 nid=2417 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #18 [2418] daemon prio=8 os_prio=0 cpu=0.34ms elapsed=2.27s tid=0x00007f7d80157370 nid=2418 waiting on condition  [0x00007f7d60f2d000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13.0.3/Native Method)
+	- parking to wait for  <0x00000007248121b0> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13.0.3/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.13.0.3/AbstractQueuedSynchronizer.java:1886)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.13.0.3/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.13.0.3/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.13.0.3/ReferenceQueue.java:218)
+	at jdk.internal.ref.CleanerImpl.run(java.base@21.0.13.0.3/CleanerImpl.java:140)
+	at java.lang.Thread.runWith(java.base@21.0.13.0.3/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.0.3/Thread.java:1583)
+	at jdk.internal.misc.InnocuousThread.run(java.base@21.0.13.0.3/InnocuousThread.java:186)
+
+"livelock-worker-a" #19 [2419] prio=5 os_prio=0 cpu=18.11ms elapsed=2.27s tid=0x00007f7d8015d0a0 nid=2419 waiting on condition  [0x00007f7d60e2d000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13.0.3/Native Method)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13.0.3/LockSupport.java:410)
+	at lab.concurrency.LivelockDemo$Worker.run(LivelockDemo.java:62)
+	at java.lang.Thread.runWith(java.base@21.0.13.0.3/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.0.3/Thread.java:1583)
+
+"livelock-worker-b" #20 [2420] prio=5 os_prio=0 cpu=18.06ms elapsed=2.27s tid=0x00007f7d8015ddc0 nid=2420 waiting on condition  [0x00007f7d60d2d000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13.0.3/Native Method)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13.0.3/LockSupport.java:410)
+	at lab.concurrency.LivelockDemo$Worker.run(LivelockDemo.java:62)
+	at java.lang.Thread.runWith(java.base@21.0.13.0.3/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.0.3/Thread.java:1583)
+
+"Attach Listener" #22 [2706] daemon prio=9 os_prio=0 cpu=0.29ms elapsed=0.10s tid=0x00007f7cf4000fe0 nid=2706 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"VM Thread" os_prio=0 cpu=0.32ms elapsed=2.29s tid=0x00007f7d80136170 nid=2408 runnable  
+
+"VM Periodic Task Thread" os_prio=0 cpu=0.89ms elapsed=2.29s tid=0x00007f7d801248d0 nid=2407 waiting on condition  
+
+"G1 Service" os_prio=0 cpu=0.06ms elapsed=2.30s tid=0x00007f7d8010a9b0 nid=2406 runnable  
+
+"G1 Refine#0" os_prio=0 cpu=0.04ms elapsed=2.30s tid=0x00007f7d80109ab0 nid=2405 runnable  
+
+"G1 Conc#0" os_prio=0 cpu=0.02ms elapsed=2.30s tid=0x00007f7d8008d160 nid=2404 runnable  
+
+"G1 Main Marker" os_prio=0 cpu=0.04ms elapsed=2.30s tid=0x00007f7d8008c280 nid=2403 runnable  
+
+"GC Thread#0" os_prio=0 cpu=0.07ms elapsed=2.30s tid=0x00007f7d8007c330 nid=2402 runnable  
+
+JNI global refs: 5, weak refs: 0
+
