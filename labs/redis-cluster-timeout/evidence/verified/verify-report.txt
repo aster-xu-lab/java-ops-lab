@@ -1,0 +1,25 @@
+== 环境 ==
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=9d5b9ad0902a17d6
+redis-cli 7.0.15
+date=2026-12-21T02:50:09Z
+== C1 启动 3 主 3 从 Cluster ==
+cluster_state=ok masters=3 slaves=3 slotsAssigned=1
+PASS: Cluster 为 ok，至少 3 主 3 从，16384 槽已分配
+== C2 槽位、MOVED 与 hash tag ==
+PASS: 槽位可计算，hash tag 同槽，跟随重定向可读写，非 owner 主节点返回 MOVED
+== C3 主从复制与从节点只读 ==
+PASS: 主节点 role=master，从节点 role=slave 且 link=up；READONLY 后可读到复制数据
+== C4 杀掉主节点后的故障转移 ==
+PASS: 原主退出后从节点提升为 master，原 key 仍可读
+== T1 Java 客户端超时 ==
+pingOk=1 connectTimeout=1 connectRc=0 readTimeout=1 readRc=0
+PASS: PING 成功；连接超时和 BLPOP 读超时都能在客户端观察到
+== B1 无读超时的 BLPOP 拖住业务线程 ==
+blocked_clients=2 inFlight=2 pingDuringHttp=503 pingRc=0 stackHit=1 readHit=1
+PASS: 两条 BLPOP 占满 2 个业务名额，/api/ping 返回 503；jstack 停在 BizApp.block / RESP 读；LPUSH 后恢复
+== B2 设置读超时后阻塞调用快速失败，线程可继续服务 ==
+PASS: soTimeout=800ms 时 BLPOP 返回 504，随后 /api/ping 仍可用
+SUMMARY PASS=7 FAIL=0

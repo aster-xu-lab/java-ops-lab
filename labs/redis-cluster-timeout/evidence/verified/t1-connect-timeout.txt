@@ -1,0 +1,1 @@
+mode=connect-timeout result=timeout elapsedMs=429 connectTimeoutMs=400 errorClass=java.net.SocketTimeoutException error=Connect timed out

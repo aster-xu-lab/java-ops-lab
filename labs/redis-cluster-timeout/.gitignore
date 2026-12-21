@@ -1,0 +1,6 @@
+.run/
+out/
+evidence/*.txt
+evidence/*.json
+evidence/*.log
+!evidence/verified/
