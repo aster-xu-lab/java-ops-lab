@@ -1,0 +1,40 @@
+java=openjdk version "1.8.0_514"
+=== 04 ===
+java_major=8
+gc_log_style=jdk8
+pause_count=12
+pause_sum_ms=12.117
+pause_max_ms=1.948
+young_lines=12
+full_lines=0
+=== 05 ===
+collector=serial wall_ms=145 pause_count=74 pause_sum_ms=69.518 pause_max_ms=3.234
+collector=parallel wall_ms=182 pause_count=106 pause_sum_ms=56.712 pause_max_ms=1.638
+collector=g1 wall_ms=144 pause_count=39 pause_sum_ms=40.752 pause_max_ms=3.327
+=== 06 ===
+mode=cpu ygc=0 fgc=0 cpu_ticks_delta=513
+mode=gc ygc=7688 fgc=0 cpu_ticks_delta=641
+=== 08 ===
+case=baseline wall_ms=86 pause_count=45 pause_sum_ms=29.641 pause_max_ms=1.466 flags=-Xms32m -Xmx32m -XX:+UseG1GC
+case=candidate wall_ms=124 pause_count=16 pause_sum_ms=16.215 pause_max_ms=1.706 flags=-Xms96m -Xmx96m -XX:+UseG1GC
+case=rollback wall_ms=91 pause_count=45 pause_sum_ms=34.764 pause_max_ms=1.625 flags=-Xms32m -Xmx32m -XX:+UseG1GC
+=== 10 ===
+collector=g1 wall_ms=212 pause_count=19 pause_sum_ms=19.227 pause_max_ms=1.936
+SKIP: 当前 JDK 不能启动 -XX:+UseZGC
+SKIP: 当前 JDK 不能启动 -XX:+UseShenandoahGC
+=== run-all tail ===
+PASS: 捕获 Java heap space，并写出 /agent/repos/java-ops-lab/labs/jvm-tuning/01-heap-oom/out/heap.hprof
+PASS: 捕获 Metaspace OOM
+PASS: 捕获 Direct buffer memory
+PASS: 已生成并解析 GC 日志
+PASS: Serial / Parallel / G1 均完成，结果见 /agent/repos/java-ops-lab/labs/jvm-tuning/05-pause-throughput/out/compare.txt
+PASS: CPU 模式 GC 安静；GC 模式 YGC 明显增加
+PASS: jstat / jcmd / jmap 均打到存活进程
+PASS: 完成 基线 → 候选 → 回滚 三轮，参数见 /agent/repos/java-ops-lab/labs/jvm-tuning/08-tune-rollback/out/cases.txt
+PASS: 捕获 StackOverflowError
+SKIP: 当前 JDK 不能启动 -XX:+UseZGC
+SKIP: 当前 JDK 不能启动 -XX:+UseShenandoahGC
+SKIP: 当前 JDK 不能启动 -XX:+UseZGC
+SKIP: 当前 JDK 不能启动 -XX:+UseShenandoahGC
+PASS: G1 完成；低延迟收集器在本 JDK 不可用，已记录限制
+run-all: 全部通过

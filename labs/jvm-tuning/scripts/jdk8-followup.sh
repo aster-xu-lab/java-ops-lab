@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# JDK 8 补充复跑：原脚本依赖 -Xlog 与 ProcessHandle，不能直接在 JDK 8 上通过。
-# 本脚本不改原实验，只用 JDK 8 口径重做 GC 日志、收集器对照、CPU vs GC、诊断命令、调参回滚。
+# 历史补充脚本：当时原实验依赖 -Xlog 与 ProcessHandle，JDK 8 不能直接通过。
+# 现在原 01～09 脚本已按 JDK 主版本自动选择日志参数，并用 RuntimeMXBean 取 PID。
+# 本脚本仍保留，便于对照旧口径；新验证请直接跑 scripts/run-all.sh。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-8-openjdk-amd64}"

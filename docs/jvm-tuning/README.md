@@ -8,6 +8,7 @@
 2. [实验](../../labs/jvm-tuning/README.md) — 至少把 01～08 亲手跑一遍
 3. [面试题与参考答案](./interview.md) — 含追问
 4. [口述检查清单](./checklist.md)
+5. [JDK 8 原脚本、ZGC / Shenandoah、MAT 桌面界面](./jdk8-and-low-pause-gc.md)
 
 ## 和仓库其它材料的关系
 
@@ -16,5 +17,5 @@
 ## 口径
 
 - 以 HotSpot、JDK 8～21 常见行为为主；具体默认值以 `java -XX:+PrintFlagsFinal -version` 为准
-- 本机验证环境：OpenJDK 21，默认收集器 G1
+- 本机验证环境：OpenJDK 21 与 OpenJDK 8；收集器对照见补充说明
 - 不把微基准的毫秒数说成生产 SLA

@@ -1,0 +1,5 @@
+java=openjdk version "21.0.13.0.3" 2026-10-24
+zgc_probe:
+openjdk version "21.0.13.0.3" 2026-10-24
+shenandoah_probe:
+openjdk version "21.0.13.0.3" 2026-10-24

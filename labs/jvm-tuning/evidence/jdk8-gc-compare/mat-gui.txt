@@ -1,0 +1,38 @@
+日期: 2026-12-21（Asia/Shanghai）
+DISPLAY=:1
+桌面: TigerVNC + XFCE
+MAT: Eclipse Memory Analyzer 1.17.0 linux gtk x86_64
+启动命令: /tmp/mat-1.17/mat/MemoryAnalyzer -data /tmp/mat-workspace
+窗口标题: Eclipse Memory Analyzer
+
+dump:
+  程序: jvmlab.HeapOom
+  JVM: OpenJDK 21.0.13
+  参数: -Xms32m -Xmx32m -XX:+HeapDumpOnOutOfMemoryError
+  路径: /tmp/jdk8-gc-compare-evidence/heap.hprof
+  文件长度: 19333025 字节
+
+第一次打开 Leak Suspects（尚未安装 WebKit）GUI 报错:
+  Failed to create a browser because of: No more handles because there is no underlying browser available.
+  Please ensure that WebKit with its GTK 3.x/4.x bindings is installed.
+
+之后安装 libwebkit2gtk-4.1-0 并重启 MAT。
+启动时加了 WEBKIT_DISABLE_COMPOSITING_MODE=1。
+
+GUI 实际看到:
+  Overview Size: 16 MB
+  Classes: 589
+  Objects: 26.1k
+  Class Loader: 4
+  Biggest Objects: class jvmlab.HeapOom @ 0xffc00000
+  Shallow Size: 8 B
+  Retained Size: 15 MB
+  Leak Suspects Total: 16 MB
+  报告正文: The class jvmlab.HeapOom ... occupies 15,729,312 (93.78%) bytes.
+  Dominator Tree 第一行: class jvmlab.HeapOom @ 0xffc00000
+  Shallow Heap: 8
+  Retained Heap: 15,729,312
+  Percentage: 93.78%
+  Total: 9,068 entries
+
+这次打开了 MAT 桌面界面，不是只做 headless。
