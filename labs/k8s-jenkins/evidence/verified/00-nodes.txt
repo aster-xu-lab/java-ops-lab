@@ -1,0 +1,2 @@
+NAME                            STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+k8s-jenkins-lab-control-plane   Ready    control-plane   2m5s   v1.32.2   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.12.120+        containerd://2.0.2

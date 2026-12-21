@@ -1,0 +1,3 @@
+Started by user unknown or anonymous
+ERROR: Checkout of Git remote 'file:///repo' aborted because it references a local directory, which may be insecure. You can allow local checkouts anyway by setting the system property 'hudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT' to true.
+Finished: FAILURE

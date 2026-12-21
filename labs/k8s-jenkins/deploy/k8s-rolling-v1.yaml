@@ -1,0 +1,85 @@
+# 基于 labs/java-cicd/deploy/k8s-rolling.yaml 的可执行副本。
+# 差异：具体镜像标签、imagePullPolicy、APP_VERSION、演示用 Secret 名。
+# 原清单仍保留 REPLACE_WITH_GIT_SHA，本目录不改原文件。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-demo
+  namespace: k8s-jenkins-lab
+  labels:
+    app: cicd-demo
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: cicd-demo
+  template:
+    metadata:
+      labels:
+        app: cicd-demo
+        release: v1
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: cicd-demo
+          image: cicd-demo:k8s-v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+            - name: GIT_SHA
+              value: k8s-v1
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: APP_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cicd-demo-secret
+                  key: api-token
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 5"]
+          resources:
+            requests:
+              memory: "192Mi"
+              cpu: "50m"
+            limits:
+              memory: "384Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cicd-demo
+  namespace: k8s-jenkins-lab
+spec:
+  selector:
+    app: cicd-demo
+  ports:
+    - port: 80
+      targetPort: 8080

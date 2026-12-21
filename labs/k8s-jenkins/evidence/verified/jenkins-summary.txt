@@ -1,0 +1,30 @@
+jenkins_version=2.580.3
+image=jenkins/jenkins:lts-jdk21
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode)
+--- docker in jenkins ---
+docker_not_found
+--- plugins ---
+git.jpi
+junit.jpi
+timestamper
+timestamper.jpi
+timestamper.jpi.pinned
+timestamper.jpi.version_from_image
+workflow-aggregator
+workflow-aggregator.jpi
+workflow-aggregator.jpi.pinned
+workflow-aggregator.jpi.version_from_image
+--- tests ---
+failCount 0 skipCount 0 passCount 8 total 8
+--- surefire ---
+[2026-12-21T02:58:12.484Z] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.142 s -- in com.javaops.lab.cicd.VersionControllerTest
+[2026-12-21T02:58:12.738Z] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.356 s -- in com.javaops.lab.cicd.ProdReadinessWithTokenTest
+[2026-12-21T02:58:12.989Z] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.260 s -- in com.javaops.lab.cicd.ProdReadinessTest
+[2026-12-21T02:58:12.989Z] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in com.javaops.lab.cicd.ApiTokenHealthIndicatorTest
+[2026-12-21T02:58:12.989Z] [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-21T02:58:15.254Z] [INFO] All coverage checks have been met.
+[2026-12-21T02:58:15.254Z] [INFO] BUILD SUCCESS
+Stage "Image" skipped due to when conditional
+Finished: SUCCESS

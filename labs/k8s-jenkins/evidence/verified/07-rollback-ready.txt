@@ -1,0 +1,30 @@
+===== 07-rollback-ready =====
+--- deploy ---
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/cicd-demo   3/3     3            3           85s   cicd-demo    cicd-demo:k8s-v1   app=cicd-demo
+
+NAME                                   DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES             SELECTOR
+replicaset.apps/cicd-demo-6f488c6bbd   3         3         3       85s   cicd-demo    cicd-demo:k8s-v1   app=cicd-demo,pod-template-hash=6f488c6bbd
+replicaset.apps/cicd-demo-7b76fc9d4b   0         0         0       71s   cicd-demo    cicd-demo:k8s-v2   app=cicd-demo,pod-template-hash=7b76fc9d4b
+
+NAME                             READY   STATUS        RESTARTS   AGE   IP            NODE                            NOMINATED NODE   READINESS GATES
+pod/cicd-demo-6f488c6bbd-dgd8m   1/1     Running       0          22s   10.244.0.12   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-6f488c6bbd-jdsgs   1/1     Running       0          11s   10.244.0.13   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-6f488c6bbd-qdx7q   1/1     Running       0          33s   10.244.0.11   k8s-jenkins-lab-control-plane   <none>           <none>
+pod/cicd-demo-7b76fc9d4b-95fzb   1/1     Terminating   0          58s   10.244.0.9    k8s-jenkins-lab-control-plane   <none>           <none>
+--- probes ---
+startup=/actuator/health/liveness liveness=/actuator/health/liveness readiness=/actuator/health/readiness
+--- replica status ---
+replicas=3 ready=3 updated=3 available=3 unavailable=
+--- pod conditions ---
+NAME                         READY   STATUS    RESTARTS   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-dgd8m   true    Running   0          cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-jdsgs   true    Running   0          cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-qdx7q   true    Running   0          cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-95fzb   true    Running   0          cicd-demo:k8s-v2   v2
+--- rollout history ---
+deployment.apps/cicd-demo 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+

@@ -1,0 +1,58 @@
+----- rolling sample 1 -----
+ready=3 updated=1 available=3
+NAME                         READY   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-9cw5w   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-tsplb   true    cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-x62t8   false   cicd-demo:k8s-v2   v2
+----- rolling sample 2 -----
+ready=3 updated=1 available=3
+NAME                         READY   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-9cw5w   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-tsplb   true    cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-x62t8   false   cicd-demo:k8s-v2   v2
+----- rolling sample 3 -----
+ready=3 updated=1 available=3
+NAME                         READY   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-9cw5w   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-tsplb   true    cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-x62t8   false   cicd-demo:k8s-v2   v2
+----- rolling sample 4 -----
+ready=3 updated=2 available=3
+NAME                         READY   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-9cw5w   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-tsplb   true    cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-95fzb   false   cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-x62t8   true    cicd-demo:k8s-v2   v2
+----- rolling sample 5 -----
+ready=3 updated=2 available=3
+NAME                         READY   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-9cw5w   true    cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-95fzb   false   cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-x62t8   true    cicd-demo:k8s-v2   v2
+----- rolling sample 6 -----
+ready=3 updated=3 available=3
+NAME                         READY   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    cicd-demo:k8s-v1   v1
+cicd-demo-6f488c6bbd-9cw5w   true    cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-55jq5   false   cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-95fzb   true    cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-x62t8   true    cicd-demo:k8s-v2   v2
+----- rolling sample 7 -----
+ready=3 updated=3 available=3
+NAME                         READY   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-55jq5   false   cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-95fzb   true    cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-x62t8   true    cicd-demo:k8s-v2   v2
+----- rolling sample 8 -----
+ready=3 updated=3 available=3
+NAME                         READY   IMAGE              RELEASE
+cicd-demo-6f488c6bbd-5m8b4   true    cicd-demo:k8s-v1   v1
+cicd-demo-7b76fc9d4b-55jq5   false   cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-95fzb   true    cicd-demo:k8s-v2   v2
+cicd-demo-7b76fc9d4b-x62t8   true    cicd-demo:k8s-v2   v2

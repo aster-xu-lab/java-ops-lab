@@ -1,0 +1,2 @@
+deployment.apps/cicd-demo created (server dry run)
+service/cicd-demo created (server dry run)
