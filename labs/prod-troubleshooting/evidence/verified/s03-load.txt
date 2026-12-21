@@ -1,0 +1,2 @@
+[info] load url=http://127.0.0.1:18080/api/pool/biz?workMs=1500 concurrency=16 duration=10s max_time=20
+[done] total=2167 ok=18 fail_or_non200=2149 avgMs=39

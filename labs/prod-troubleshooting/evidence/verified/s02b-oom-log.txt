@@ -1,0 +1,6 @@
+java.lang.OutOfMemoryError: Java heap space
+02:10:05.250 [http-nio-18080-exec-1] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] trace= inst= - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Handler dispatch failed: java.lang.OutOfMemoryError: Java heap space] with root cause
+java.lang.OutOfMemoryError: Java heap space
+java.lang.OutOfMemoryError: Java heap space
+Caused by: java.lang.IllegalStateException: java.lang.OutOfMemoryError: Java heap space
+Caused by: java.lang.OutOfMemoryError: Java heap space

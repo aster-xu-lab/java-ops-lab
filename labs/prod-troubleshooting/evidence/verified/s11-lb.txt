@@ -1,0 +1,2 @@
+lb instance a n=8 avgMs=637.8 maxMs=647.0
+lb instance b n=8 avgMs=3.6 maxMs=4.0

@@ -1,0 +1,10 @@
+.run/
+**/target/
+evidence/*.txt
+evidence/*.json
+evidence/*.log
+evidence/*.hprof
+!evidence/verified/
+.idea/
+*.iml
+.DS_Store

@@ -1,0 +1,2 @@
+  S0     S1     E      O      M     CCS    YGC     YGCT     FGC    FGCT     CGC    CGCT       GCT   
+     - 100.00  69.01  23.94  98.52  94.31      9     0.094     0     0.000     4     0.007     0.101

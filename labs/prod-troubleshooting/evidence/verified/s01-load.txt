@@ -1,0 +1,2 @@
+[info] load url=http://127.0.0.1:18080/api/fault/cpu?ms=800 concurrency=4 duration=10s max_time=20
+[done] total=48 ok=48 fail_or_non200=0 avgMs=805

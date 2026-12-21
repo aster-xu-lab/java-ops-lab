@@ -1,0 +1,1 @@
+{"name":"hikaricp.connections.active","description":"Active connections","measurements":[{"statistic":"VALUE","value":2.0}],"availableTags":[{"tag":"instance","values":["a"]},{"tag":"pool","values":["lab-hikari"]}]}

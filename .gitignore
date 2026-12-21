@@ -1,0 +1,9 @@
+**/target/
+**/.run/
+**/.idea/
+*.iml
+.DS_Store
+labs/prod-troubleshooting/evidence/*.txt
+labs/prod-troubleshooting/evidence/*.json
+labs/prod-troubleshooting/evidence/*.log
+labs/prod-troubleshooting/evidence/*.hprof

@@ -1,0 +1,2 @@
+[info] load url=http://127.0.0.1:18080/api/fault/lock?holdMs=200 concurrency=12 duration=8s max_time=10
+[done] total=49 ok=49 fail_or_non200=0 avgMs=2124

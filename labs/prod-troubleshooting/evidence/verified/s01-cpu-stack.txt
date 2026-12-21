@@ -1,0 +1,24 @@
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep0(java.base@21.0.13.0.3/Native Method)
+	at java.lang.Thread.sleep(java.base@21.0.13.0.3/Thread.java:509)
+	at org.apache.catalina.core.StandardServer.await(StandardServer.java:520)
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer$1.run(TomcatWebServer.java:219)
+
+"http-nio-18080-exec-1" #30 [23602] daemon prio=5 os_prio=0 cpu=3395.90ms elapsed=5.23s tid=0x00007feced2e14d0 nid=23602 runnable  [0x00007fecc52f8000]
+   java.lang.Thread.State: RUNNABLE
+	at com.javaops.lab.troubleshoot.FaultController.cpu(FaultController.java:37)
+	at java.lang.invoke.LambdaForm$DMH/0x00007fec78600400.invokeVirtual(java.base@21.0.13.0.3/LambdaForm$DMH)
+	at java.lang.invoke.LambdaForm$MH/0x00007fec78600c00.invoke(java.base@21.0.13.0.3/LambdaForm$MH)
+	at java.lang.invoke.Invokers$Holder.invokeExact_MT(java.base@21.0.13.0.3/Invokers$Holder)
+	at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(java.base@21.0.13.0.3/DirectMethodHandleAccessor.java:154)
+--
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.lang.Thread.runWith(java.base@21.0.13.0.3/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.0.3/Thread.java:1583)
+
+"http-nio-18080-exec-2" #31 [23603] daemon prio=5 os_prio=0 cpu=3341.27ms elapsed=5.23s tid=0x00007feced2e2780 nid=23603 runnable  [0x00007fecc51f8000]
+   java.lang.Thread.State: RUNNABLE
+	at com.javaops.lab.troubleshoot.FaultController.cpu(FaultController.java:37)
+	at java.lang.invoke.LambdaForm$DMH/0x00007fec78600400.invokeVirtual(java.base@21.0.13.0.3/LambdaForm$DMH)
