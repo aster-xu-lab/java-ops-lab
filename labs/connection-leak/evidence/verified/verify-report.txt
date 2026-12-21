@@ -1,0 +1,18 @@
+== 环境 ==
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+date=2026-12-21T02:31:50Z
+== L1 正常借还必须归还 ==
+PASS: 正常请求后 active=0 idle=3
+== L2 泄漏三次后池耗尽 ==
+PASS: 三次泄漏后 active=3 idle=0 leakedHeld=3
+== L3 池耗尽后正常接口超时 ==
+http=503 body={"path":"ok","error":"Connection is not available, request timed out after 1500ms (total=3, active=3, idle=0, waiting=1)"}
+PASS: 池耗尽后 /api/ok 返回 503 且含 Connection is not available
+== L4 等待期间 jstack 与 holders 栈 ==
+waiting=1 stackHit=1
+PASS: jstack 能看到 SimpleConnectionPool.borrow，holders 记录了借出栈
+== L5 reset 后恢复 ==
+PASS: reset 后正常接口恢复，active=0 idle=3
+SUMMARY PASS=5 FAIL=0

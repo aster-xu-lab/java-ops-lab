@@ -1,0 +1,17 @@
+== 环境 ==
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+date=2026-12-21T02:31:49Z
+== C1 活锁 ==
+progress=0 retries=2565 deadlock=0
+PASS: 活锁 progress=0、retries>0、无 deadlock、jstack 能看到工人线程
+== C2 线程饥饿 ==
+greedy=683821 victim=1483 deadlock=0
+PASS: 饥饿 greedy 明显高于 victim，无 deadlock，jstack 能看到 starve-victim
+== C3 错误锁顺序 ==
+ordered success=80 retries=0 elapsedMs=2427
+wrong   success=80 retries=104 elapsedMs=2824 deadlock=0
+PASS: 错误锁顺序能完成但 retries>0 且无 deadlock；统一顺序对照已跑完
+PASS: 错误锁顺序墙钟长于统一顺序（2824ms > 2427ms）
+SUMMARY PASS=4 FAIL=0

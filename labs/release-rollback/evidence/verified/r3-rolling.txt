@@ -1,0 +1,20 @@
+-- 滚动前，两实例都是 1.0.0 --
+{"version":"1.0.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+{"version":"1.0.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+-- 只替换 A 之后，新旧并存 --
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+-- B 也替换后，全部 1.1.0 --
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.1.0","instance":"roll-b","port":19284}
+{"version":"1.1.0","instance":"roll-a","port":19283}
+{"version":"1.1.0","instance":"roll-b","port":19284}
+-- 滚动回滚后，回到 1.0.0 --
+{"version":"1.0.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
+{"version":"1.0.0","instance":"roll-a","port":19283}
+{"version":"1.0.0","instance":"roll-b","port":19284}
